@@ -1,0 +1,129 @@
+{
+  "project": "Project Sensorium (V3) \u2014 Post-Review Revision Manifest",
+  "organization": "Luminea Research \u2014 Independent AI Research, Munich, Germany",
+  "initial_frozen_commit": "9e360c599dddbfbc45e12081453c52ac0c9bb445",
+  "confirmatory_seeds_phases_2_to_4": [
+    90001,
+    90002,
+    90003,
+    90004,
+    90005,
+    90006,
+    90007,
+    90008,
+    90009,
+    90010,
+    90011,
+    90012,
+    90013,
+    90014,
+    90015,
+    90016,
+    90017,
+    90018,
+    90019,
+    90020,
+    90021,
+    90022,
+    90023,
+    90024,
+    90025,
+    90026,
+    90027,
+    90028,
+    90029,
+    90030
+  ],
+  "revised_phase1_holdout_seeds": [
+    95001,
+    95002,
+    95003,
+    95004,
+    95005,
+    95006,
+    95007,
+    95008,
+    95009,
+    95010,
+    95011,
+    95012,
+    95013,
+    95014,
+    95015,
+    95016,
+    95017,
+    95018,
+    95019,
+    95020,
+    95021,
+    95022,
+    95023,
+    95024,
+    95025,
+    95026,
+    95027,
+    95028,
+    95029,
+    95030
+  ],
+  "num_sensorium_py_modules": 20,
+  "unchanged_modules_since_9e360c5_count": 16,
+  "modified_modules_for_phase1_control_and_drain_logging": [
+    "sensorium/__init__.py",
+    "sensorium/assays/phase1_perception.py",
+    "sensorium/assays/phase4_amplifiers_hybrid.py",
+    "sensorium/config.py"
+  ],
+  "current_sensorium_sha256": {
+    "sensorium/__init__.py": "c913eb3cfc2ba2696955eefd60237cfd73b901e49cd91724b39b7484e7dea01c",
+    "sensorium/amplifiers/__init__.py": "9050331ee1bcce917abf870e5c3968fc7c6584a5f84d2186403fafef244e5e7d",
+    "sensorium/amplifiers/ecological_amplifiers.py": "51372cd34f395a2c7db9b156b89d32bbf605dfe2c5e4039b55174a9f2979c787",
+    "sensorium/assays/__init__.py": "5c81c4683468d3a9d90a811efd8dc73c2cbec3aaaa8fbf5895ffec2e927888b3",
+    "sensorium/assays/phase1_perception.py": "cfbd78230c1f4600714dcffc81d6525641d5a84b89f2df958f562a83f6f5ccac",
+    "sensorium/assays/phase2_evolution.py": "d38b17dd791c97bae1b6b4b57275e84fe53f3fa93300cda27dde3e9bd0a93538",
+    "sensorium/assays/phase3_social.py": "2d920bc2b749c122e54597629f57a6d13173bba9c89c18e46ca31ac073218fab",
+    "sensorium/assays/phase4_amplifiers_hybrid.py": "6b009eaa03ee832a6a7e42ce3211b5525beaf4724fa7b4477fbf73ad09b9e19d",
+    "sensorium/config.py": "3da19f21192c76bd49eb8124ed78849d0bc4f5af31a44e12745250f99061341d",
+    "sensorium/evolution/__init__.py": "bf1b66c76bad1c42f4c801dbd471a0335b51571da8bc91155fe01f003757b6eb",
+    "sensorium/evolution/recombination.py": "1c194b3f6f02e94a12a3e521cf5c34fde0860be24650180236ea26a2d17df51c",
+    "sensorium/neural/__init__.py": "f99c576233e81f2c509b682c2249d6d90c2bc4268fb567dc79e7153444299ea7",
+    "sensorium/neural/world_model.py": "300cb8666f0539f512f3c1109ed16526e58222f505d21b9c7c24eb9a2720c153",
+    "sensorium/social/__init__.py": "2eba07f3d9285039e046da0b0e1306876e0a34466927f8833922c0de5f6056bc",
+    "sensorium/social/epistemic_m3.py": "2da61ec87eeda43e921195bdb24bbfeb5381a71e5fe0f72978788992c6d0a301",
+    "sensorium/social/social_arena.py": "3506126a010d07a0aa09a2826a691a827b9aa48596df81cc25cca727d7228641",
+    "sensorium/symbolic/__init__.py": "6080d0114d1b169f325d7a45a347232d62613d3ed4c1cc1452d4308bd67e2f05",
+    "sensorium/symbolic/rule_engine.py": "1e048f512c4881783a16869e83f384add1750ff1721d7f31929604affed0fbd8",
+    "sensorium/world/__init__.py": "a0bd689207f03a7710f8e7693911e59f0f4ee7328c50f6750cbe9097323ae67d",
+    "sensorium/world/physics_and_sensors.py": "9541f435644e45ac9a1b02c31b12900effd12b8db1911f05ec872df803036663"
+  },
+  "dataset_artifacts_sha256": {
+    "phase1_initial_u0": {
+      "path": "results/phase1_confirmatory_k30.json",
+      "sha256": "6c3a738637ab5b679a48e5178e2eae6e126bd29298031b97e52dc09544bb6c5f"
+    },
+    "phase1_revised_active_limb_holdout": {
+      "path": "results/phase1_revised_holdout_k30.json",
+      "sha256": "1a820d952a6cdd31a4302842c19d8ac89cefd4e5f2ec05ef80ea812ed146c752"
+    },
+    "phase2_confirmatory": {
+      "path": "results/phase2_confirmatory_k30.json",
+      "sha256": "45415ded5d5af40365f8b7b4fd8ab97e7d7fd3c6cc9a869856bfd8b62f9610e7"
+    },
+    "phase3_confirmatory": {
+      "path": "results/phase3_confirmatory_k30.json",
+      "sha256": "24b44af84bc49b268914f700b8702f707d2b4741ee959bc49a9dd1bbe2714ed8"
+    },
+    "phase4_confirmatory": {
+      "path": "results/phase4_confirmatory_k30.json",
+      "sha256": "5cea680e3ec2ea3f6320d8f299854b3e25ae1b7a4b2ab4fcee1ab53112f446e7"
+    },
+    "statistical_supplements": {
+      "path": "results/v3_revision_statistical_supplements.json",
+      "sha256": "04ba957634e02a985d2c4f61ca3a89cfd075b375f017d4cb11233b078103ee00"
+    },
+    "round2_controls_and_sensitivity": {
+      "path": "results/v3_round2_controls_and_sensitivity_k30.json",
+      "sha256": "bf93933c22b632ed571233ecb07bca0cdc72cbe8306710b607f9f3a1ca836a10"
+    }
+  }
+}

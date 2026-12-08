@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Sensorium: Sensorimotor Efference Coupling, Activity-Aligned Neural Recombination, Receiver Signal Filtering, and Valence-Reversal Adaptation Under Individual Sensory Distortion"
+message: "If you use the Sensorium (V3) simulation environment, experimental assays, or holdout datasets, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-08"
+url: "https://luminea-research.org"
+repository-code: "https://github.com/Luminea-Research/sensorium"
+license: "Apache-2.0"
+authors:
+  - family-names: "Schweizer"
+    given-names: "Martin"
+    affiliation: "Independent AI Research, Munich, Germany"
+keywords:
+  - artificial-life
+  - efference-copy
+  - active-perception
+  - neural-recombination
+  - epistemic-vigilance
+  - neuro-symbolic-ai
+  - baldwin-effect
+abstract: >-
+  Tests whether active sensorimotor perception, two-parent neural recombination, and social communication
+  increase net foraging competence across k = 30 independent holdout worlds per assay in Sensorium, a
+  continuous 2D PyTorch/CUDA simulation of recurrent forward world models (302 heritable developmental
+  genes compiling into 16,956 plastic synapses) under individual congenital sensory distortions. Supports
+  efference-linked sensorimotor calibration (isolating matched motor efference copies from closed-loop
+  steering), repairs multi-founder crossover damage via activity-based alignment while finding statistical
+  equivalence to clonal mutation and no significant Baldwin acceleration or net pathogen energy advantage
+  across a 1x-5x virulence sweep, demonstrates conditional receiver-side social filtering gains, and finds
+  sub-additive interaction in a 2x2 neuro-symbolic valence-reversal assay.

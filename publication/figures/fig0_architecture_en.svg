@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1040" height="318" fill="#ffffff"/>
+  <rect x="12" y="10" width="1016" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="14.2" font-weight="700" fill="#0f172a">Figure 1 · Sensorium Architecture: Compilation of the 302-Gene Developmental Genome Into the 16,956-Synapse World Model</text>
+  <text x="26" y="52" font-size="10.6" fill="#475569">At birth (t = 0), 302 heritable genes compile into W_innate (6 active GRU modes in slots 0..5); all 16,956 plastic offsets dW_fast reset to 0</text>
+
+  <!-- Card 1 -->
+  <rect data-card="1" x="22" y="66" width="234" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="32" y="87" font-size="11.3" font-weight="700" fill="#0f766e">1. Individual Sensors M_i</text>
+  <text x="32" y="109" font-size="10.0" fill="#1e293b">2D Arena: S = 4 spectral bands</text>
+  <text x="32" y="126" font-size="9.7" fill="#475569">||s_food|| = ||s_tox|| = 1 (equal norm)</text>
+  <text x="32" y="146" font-size="10.0" fill="#1e293b">Visual range R_i &amp; noise sigma_i</text>
+  <text x="32" y="164" font-size="10.0" fill="#1e293b">Mount offset d_psi_i (K = 12 sectors)</text>
+  <text x="32" y="182" font-size="10.0" fill="#1e293b">4x4 mixing matrix D_i, bias b_i</text>
+  <text x="32" y="200" font-size="10.0" fill="#1e293b">Ring-buffer delay tau_i in {0, 1, 2}</text>
+  <text x="32" y="218" font-size="10.0" fill="#1e293b">+ P = 5 proprioception (walls, v_ego)</text>
+  <rect x="30" y="256" width="218" height="26" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.0"/>
+  <text x="139" y="273" font-size="10.1" font-weight="700" text-anchor="middle" fill="#0f766e">Observation o_{i,t} in [-1, 1]^53</text>
+
+  <!-- Arrow 1 -> 3/2 -->
+  <line x1="256" y1="180" x2="270" y2="180" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Card 2 -->
+  <rect data-card="1" x="270" y="66" width="246" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="280" y="87" font-size="11.3" font-weight="700" fill="#0284c7">2. Developmental Genome (302 Genes)</text>
+  <text x="280" y="109" font-size="10.0" fill="#1e293b">M1 Cone filters: 4x3 + 3 = 15 genes</text>
+  <text x="280" y="126" font-size="9.6" fill="#0369a1">   -&gt; Signed symmetry B_3 ({+-1}^3 x S_3)</text>
+  <text x="280" y="146" font-size="10.0" fill="#1e293b">M2a Harmonic GRU modes (M = 6):</text>
+  <text x="280" y="163" font-size="9.6" fill="#475569">   in 14x6, rec 6x18, act 2x18, b 18</text>
+  <text x="280" y="180" font-size="9.6" fill="#0369a1">   = 246 genes -&gt; Mode symmetry S_6</text>
+  <text x="280" y="200" font-size="10.0" fill="#1e293b">M2b Flow &amp; valence priors: 37 genes</text>
+  <text x="280" y="218" font-size="10.0" fill="#1e293b">Meta-learning rates log_lr: 4 genes</text>
+  <rect x="278" y="256" width="230" height="26" rx="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.0"/>
+  <text x="393" y="273" font-size="10.0" font-weight="700" text-anchor="middle" fill="#0369a1">Non-Lamarckian: dW_fast(t=0) = 0</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="516" y1="180" x2="530" y2="180" stroke="#0284c7" stroke-width="1.6"/>
+
+  <!-- Card 3 -->
+  <rect data-card="1" x="530" y="66" width="248" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="540" y="87" font-size="11.3" font-weight="700" fill="#0f766e">3. World Model (W_innate + dW_fast)</text>
+  <text x="540" y="109" font-size="10.0" fill="#1e293b">M1 Photoreceptors (15 synapses)</text>
+  <text x="540" y="126" font-size="9.6" fill="#475569">   12 sectors x 3 cones -&gt; c_flat (36)</text>
+  <text x="540" y="146" font-size="10.0" fill="#1e293b">M2a Encoder 41-&gt;32 (1,344 synapses)</text>
+  <text x="540" y="166" font-size="10.0" font-weight="600" fill="#1e293b">32-Unit GRU (6,432) &amp; Readout (528):</text>
+  <rect x="538" y="175" width="232" height="22" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="0.9"/>
+  <text x="544" y="190" font-size="9.6" font-weight="600" fill="#0f766e">Units 0..5: 6 compiled innate modes</text>
+  <rect x="538" y="201" width="232" height="22" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="544" y="216" font-size="9.6" fill="#475569">Units 6..31: W_innate=0, plastic capacity</text>
+  <rect x="538" y="256" width="232" height="26" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.0"/>
+  <text x="654" y="273" font-size="10.0" font-weight="700" text-anchor="middle" fill="#0f766e">Memory readout h_proj in [-1, 1]^16</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="778" y1="180" x2="792" y2="180" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Card 4 -->
+  <rect data-card="1" x="792" y="66" width="226" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="802" y="87" font-size="11.3" font-weight="700" fill="#4f46e5">4. Bilinear Heads M2b (8,637 Syn.)</text>
+  <text x="802" y="109" font-size="9.8" font-weight="600" fill="#1e293b">Efference u_aug = [u_x, u_y, 1]^T in R^3</text>
+  <text x="802" y="131" font-size="9.9" fill="#1e293b">Forward Obs. Head (8,480 synapses):</text>
+  <text x="802" y="147" font-size="9.3" fill="#4338ca">   (phi_fwd[53] (x) u_aug[3]) W_fwd -&gt; o_hat</text>
+  <text x="802" y="169" font-size="9.9" fill="#1e293b">Metabolic Valence Head (157 synapses):</text>
+  <text x="802" y="185" font-size="9.3" fill="#4338ca">   (phi_val[52] (x) u_aug[3]) W_val -&gt; e_hat</text>
+  <text x="802" y="209" font-size="9.4" fill="#475569">If u = (0,0), only [1]-column updates;</text>
+  <text x="802" y="224" font-size="9.4" fill="#475569">cancels identically in f(u_a) - f(u_b)</text>
+  <rect x="800" y="256" width="210" height="26" rx="5" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.0"/>
+  <text x="905" y="273" font-size="9.9" font-weight="700" text-anchor="middle" fill="#4338ca">Total: 16,956 plastic parameters</text>
+</svg>

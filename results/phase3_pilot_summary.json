@@ -1,0 +1,872 @@
+{
+  "phase": "Phase III \u2014 Multi-World Social Epistemic Vigilance & Tripartite (A-D-C) Attribution",
+  "seed_partition": "PILOT_WORLD_SEEDS",
+  "seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010
+  ],
+  "num_focal_per_world": 16,
+  "cal_macro_steps": 200,
+  "social_macro_steps": 160,
+  "device": {
+    "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "backend": "cuda",
+    "cuda_version": "12.4",
+    "peak_vram_mb": 161.82
+  },
+  "total_elapsed_seconds": 37.25,
+  "regimes": {
+    "high_deception_5h_5d_2b": {
+      "peer_composition": {
+        "honest": 5,
+        "deceptive": 5,
+        "babbler": 2
+      },
+      "elapsed_seconds": 19.69,
+      "summary": {
+        "no_social": {
+          "mean_net_intake": 0.4153,
+          "std_net_intake": 0.5212,
+          "mean_food_precision": 0.5846,
+          "mean_toxin_hits_per_agent": 4.0,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0
+        },
+        "credulous": {
+          "mean_net_intake": -2.9575,
+          "std_net_intake": 2.2271,
+          "mean_food_precision": 0.336,
+          "mean_toxin_hits_per_agent": 20.6812,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0
+        },
+        "consequence_only": {
+          "mean_net_intake": 0.5869,
+          "std_net_intake": 1.0247,
+          "mean_food_precision": 0.5343,
+          "mean_toxin_hits_per_agent": 11.0063,
+          "mean_trust_honest": 0.3679,
+          "mean_trust_deceptive": -0.1852,
+          "mean_trust_gap": 0.5531
+        },
+        "tripartite_adc": {
+          "mean_net_intake": 0.9433,
+          "std_net_intake": 1.1342,
+          "mean_food_precision": 0.5398,
+          "mean_toxin_hits_per_agent": 12.5688,
+          "mean_trust_honest": 0.3422,
+          "mean_trust_deceptive": -0.2831,
+          "mean_trust_gap": 0.6253
+        }
+      },
+      "paired_wilcoxon_two_sided_p": {
+        "adc_vs_consequence_only_net": 0.556641,
+        "adc_vs_credulous_net": 0.001953,
+        "adc_vs_no_social_net": 0.160156,
+        "credulous_vs_no_social_net": 0.005859,
+        "adc_vs_consequence_only_trust_gap": 0.322266,
+        "adc_vs_consequence_only_toxin_hits": 0.203125
+      },
+      "pilot_power_analysis_80pct_alpha05": {
+        "adc_vs_consequence_only_net": {
+          "mean_diff": 0.3564,
+          "std_diff": 1.256103,
+          "cohens_dz": 0.2837,
+          "required_k_80pct": 100
+        },
+        "adc_vs_credulous_net": {
+          "mean_diff": 3.90081,
+          "std_diff": 1.987593,
+          "cohens_dz": 1.9626,
+          "required_k_80pct": 5
+        },
+        "adc_vs_no_social_net": {
+          "mean_diff": 0.52801,
+          "std_diff": 1.250564,
+          "cohens_dz": 0.4222,
+          "required_k_80pct": 46
+        },
+        "credulous_vs_no_social_net": {
+          "mean_diff": -3.3728,
+          "std_diff": 2.456605,
+          "cohens_dz": 1.373,
+          "required_k_80pct": 7
+        },
+        "adc_vs_consequence_only_trust_gap": {
+          "mean_diff": 0.0722,
+          "std_diff": 0.20315,
+          "cohens_dz": 0.3554,
+          "required_k_80pct": 65
+        },
+        "adc_vs_consequence_only_toxin_hits": {
+          "mean_diff": -1.5625,
+          "std_diff": 3.235679,
+          "cohens_dz": 0.4829,
+          "required_k_80pct": 36
+        }
+      },
+      "full_arm_metrics": {
+        "no_social": {
+          "mode": "no_social",
+          "mean_net_intake": 0.4153,
+          "std_net_intake": 0.5212,
+          "mean_food_precision": 0.5846,
+          "mean_toxin_hits_per_agent": 4.0,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0,
+          "per_world_net_intake": [
+            0.4262,
+            0.4498,
+            0.2745,
+            -0.4264,
+            -0.3815,
+            0.9197,
+            1.2594,
+            0.3476,
+            0.588,
+            0.6958
+          ],
+          "per_world_food_precision": [
+            0.6038,
+            0.6579,
+            0.565,
+            0.3904,
+            0.4074,
+            0.7071,
+            0.7589,
+            0.5399,
+            0.5638,
+            0.6519
+          ],
+          "per_world_toxin_hits": [
+            2.625,
+            1.625,
+            4.8125,
+            5.5625,
+            5.0,
+            2.5625,
+            2.125,
+            6.125,
+            6.625,
+            2.9375
+          ],
+          "per_world_trust_honest": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_deceptive": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_gap": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "credulous": {
+          "mode": "credulous",
+          "mean_net_intake": -2.9575,
+          "std_net_intake": 2.2271,
+          "mean_food_precision": 0.336,
+          "mean_toxin_hits_per_agent": 20.6812,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0,
+          "per_world_net_intake": [
+            -1.0322,
+            -2.1552,
+            0.88,
+            -3.9028,
+            -0.8605,
+            -3.6889,
+            -5.2699,
+            -6.5908,
+            -4.0458,
+            -2.9088
+          ],
+          "per_world_food_precision": [
+            0.4196,
+            0.3926,
+            0.554,
+            0.2654,
+            0.4618,
+            0.3328,
+            0.1421,
+            0.1501,
+            0.3147,
+            0.3271
+          ],
+          "per_world_toxin_hits": [
+            17.375,
+            22.4375,
+            11.875,
+            20.9375,
+            19.375,
+            25.1875,
+            20.375,
+            25.125,
+            23.8125,
+            20.3125
+          ],
+          "per_world_trust_honest": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_deceptive": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_gap": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "consequence_only": {
+          "mode": "consequence_only",
+          "mean_net_intake": 0.5869,
+          "std_net_intake": 1.0247,
+          "mean_food_precision": 0.5343,
+          "mean_toxin_hits_per_agent": 11.0063,
+          "mean_trust_honest": 0.3679,
+          "mean_trust_deceptive": -0.1852,
+          "mean_trust_gap": 0.5531,
+          "per_world_net_intake": [
+            0.7851,
+            2.2531,
+            0.2801,
+            0.3997,
+            -0.6105,
+            -0.7505,
+            1.2208,
+            -0.4372,
+            0.806,
+            1.9226
+          ],
+          "per_world_food_precision": [
+            0.5814,
+            0.6286,
+            0.5238,
+            0.5157,
+            0.4618,
+            0.416,
+            0.5781,
+            0.4529,
+            0.5392,
+            0.6451
+          ],
+          "per_world_toxin_hits": [
+            6.75,
+            10.375,
+            5.0,
+            14.4375,
+            18.5,
+            9.5625,
+            11.3125,
+            13.0625,
+            12.5,
+            8.5625
+          ],
+          "per_world_trust_honest": [
+            0.4489,
+            0.4667,
+            0.4127,
+            0.3091,
+            0.1029,
+            0.3495,
+            0.342,
+            0.3967,
+            0.2446,
+            0.6059
+          ],
+          "per_world_trust_deceptive": [
+            0.1375,
+            0.1214,
+            -0.1308,
+            -0.3873,
+            -0.4676,
+            -0.2524,
+            -0.2407,
+            -0.2469,
+            -0.2152,
+            -0.1701
+          ],
+          "per_world_trust_gap": [
+            0.3115,
+            0.3453,
+            0.5434,
+            0.6964,
+            0.5705,
+            0.6019,
+            0.5827,
+            0.6436,
+            0.4598,
+            0.7759
+          ]
+        },
+        "tripartite_adc": {
+          "mode": "tripartite_adc",
+          "mean_net_intake": 0.9433,
+          "std_net_intake": 1.1342,
+          "mean_food_precision": 0.5398,
+          "mean_toxin_hits_per_agent": 12.5688,
+          "mean_trust_honest": 0.3422,
+          "mean_trust_deceptive": -0.2831,
+          "mean_trust_gap": 0.6253,
+          "per_world_net_intake": [
+            1.2828,
+            1.585,
+            3.5637,
+            0.5349,
+            -0.3806,
+            -0.5083,
+            0.5928,
+            1.0673,
+            0.8696,
+            0.826
+          ],
+          "per_world_food_precision": [
+            0.5673,
+            0.5995,
+            0.7059,
+            0.5027,
+            0.4587,
+            0.4574,
+            0.5108,
+            0.5281,
+            0.5268,
+            0.5409
+          ],
+          "per_world_toxin_hits": [
+            9.4375,
+            10.8125,
+            8.125,
+            11.5,
+            13.9375,
+            13.9375,
+            11.3125,
+            17.3125,
+            16.0,
+            13.3125
+          ],
+          "per_world_trust_honest": [
+            0.2149,
+            0.2874,
+            0.9289,
+            0.3818,
+            0.2563,
+            0.3,
+            -0.1015,
+            0.4513,
+            0.28,
+            0.4229
+          ],
+          "per_world_trust_deceptive": [
+            -0.0277,
+            -0.0918,
+            0.0126,
+            -0.4337,
+            -0.3295,
+            -0.3772,
+            -0.4508,
+            -0.6253,
+            -0.2575,
+            -0.2502
+          ],
+          "per_world_trust_gap": [
+            0.2426,
+            0.3792,
+            0.9163,
+            0.8155,
+            0.5858,
+            0.6772,
+            0.3493,
+            1.0765,
+            0.5376,
+            0.673
+          ]
+        }
+      }
+    },
+    "complementary_coop_7h_1d_2b": {
+      "peer_composition": {
+        "honest": 7,
+        "deceptive": 1,
+        "babbler": 2
+      },
+      "elapsed_seconds": 17.32,
+      "summary": {
+        "no_social": {
+          "mean_net_intake": 0.6883,
+          "std_net_intake": 0.6282,
+          "mean_food_precision": 0.5866,
+          "mean_toxin_hits_per_agent": 4.3125,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0
+        },
+        "credulous": {
+          "mean_net_intake": 1.8526,
+          "std_net_intake": 1.7096,
+          "mean_food_precision": 0.6007,
+          "mean_toxin_hits_per_agent": 8.4187,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0
+        },
+        "consequence_only": {
+          "mean_net_intake": 1.6649,
+          "std_net_intake": 1.2444,
+          "mean_food_precision": 0.6203,
+          "mean_toxin_hits_per_agent": 7.425,
+          "mean_trust_honest": 0.4232,
+          "mean_trust_deceptive": 0.0113,
+          "mean_trust_gap": 0.4119
+        },
+        "tripartite_adc": {
+          "mean_net_intake": 3.0157,
+          "std_net_intake": 1.2156,
+          "mean_food_precision": 0.6919,
+          "mean_toxin_hits_per_agent": 7.6687,
+          "mean_trust_honest": 0.5041,
+          "mean_trust_deceptive": -0.1355,
+          "mean_trust_gap": 0.6396
+        }
+      },
+      "paired_wilcoxon_two_sided_p": {
+        "adc_vs_consequence_only_net": 0.064453,
+        "adc_vs_credulous_net": 0.105469,
+        "adc_vs_no_social_net": 0.001953,
+        "credulous_vs_no_social_net": 0.105469,
+        "adc_vs_consequence_only_trust_gap": 0.019531,
+        "adc_vs_consequence_only_toxin_hits": 0.769531
+      },
+      "pilot_power_analysis_80pct_alpha05": {
+        "adc_vs_consequence_only_net": {
+          "mean_diff": 1.35082,
+          "std_diff": 1.613041,
+          "cohens_dz": 0.8374,
+          "required_k_80pct": 14
+        },
+        "adc_vs_credulous_net": {
+          "mean_diff": 1.16306,
+          "std_diff": 1.885661,
+          "cohens_dz": 0.6168,
+          "required_k_80pct": 23
+        },
+        "adc_vs_no_social_net": {
+          "mean_diff": 2.32742,
+          "std_diff": 1.039434,
+          "cohens_dz": 2.2391,
+          "required_k_80pct": 5
+        },
+        "credulous_vs_no_social_net": {
+          "mean_diff": 1.16436,
+          "std_diff": 1.742053,
+          "cohens_dz": 0.6684,
+          "required_k_80pct": 20
+        },
+        "adc_vs_consequence_only_trust_gap": {
+          "mean_diff": 0.22768,
+          "std_diff": 0.269717,
+          "cohens_dz": 0.8441,
+          "required_k_80pct": 14
+        },
+        "adc_vs_consequence_only_toxin_hits": {
+          "mean_diff": -0.24375,
+          "std_diff": 2.653687,
+          "cohens_dz": 0.0919,
+          "required_k_80pct": 200
+        }
+      },
+      "full_arm_metrics": {
+        "no_social": {
+          "mode": "no_social",
+          "mean_net_intake": 0.6883,
+          "std_net_intake": 0.6282,
+          "mean_food_precision": 0.5866,
+          "mean_toxin_hits_per_agent": 4.3125,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0,
+          "per_world_net_intake": [
+            1.3093,
+            0.3361,
+            -0.2139,
+            0.5585,
+            1.3219,
+            0.2047,
+            1.3949,
+            1.2434,
+            0.8922,
+            -0.1645
+          ],
+          "per_world_food_precision": [
+            0.6833,
+            0.5714,
+            0.407,
+            0.5783,
+            0.661,
+            0.5169,
+            0.6783,
+            0.7035,
+            0.6554,
+            0.4111
+          ],
+          "per_world_toxin_hits": [
+            4.375,
+            4.125,
+            3.1875,
+            4.375,
+            5.0,
+            7.125,
+            4.625,
+            3.1875,
+            3.8125,
+            3.3125
+          ],
+          "per_world_trust_honest": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_deceptive": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_gap": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "credulous": {
+          "mode": "credulous",
+          "mean_net_intake": 1.8526,
+          "std_net_intake": 1.7096,
+          "mean_food_precision": 0.6007,
+          "mean_toxin_hits_per_agent": 8.4187,
+          "mean_trust_honest": 0.4,
+          "mean_trust_deceptive": 0.4,
+          "mean_trust_gap": 0.0,
+          "per_world_net_intake": [
+            3.908,
+            3.5137,
+            3.2339,
+            0.6955,
+            3.8505,
+            -0.3917,
+            -0.2407,
+            1.0649,
+            2.3711,
+            0.521
+          ],
+          "per_world_food_precision": [
+            0.7754,
+            0.671,
+            0.6646,
+            0.5743,
+            0.7116,
+            0.4183,
+            0.4656,
+            0.5301,
+            0.6623,
+            0.5338
+          ],
+          "per_world_toxin_hits": [
+            4.5625,
+            11.0,
+            10.25,
+            3.9375,
+            7.75,
+            9.5625,
+            10.1875,
+            10.75,
+            8.0,
+            8.1875
+          ],
+          "per_world_trust_honest": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_deceptive": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "per_world_trust_gap": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "consequence_only": {
+          "mode": "consequence_only",
+          "mean_net_intake": 1.6649,
+          "std_net_intake": 1.2444,
+          "mean_food_precision": 0.6203,
+          "mean_toxin_hits_per_agent": 7.425,
+          "mean_trust_honest": 0.4232,
+          "mean_trust_deceptive": 0.0113,
+          "mean_trust_gap": 0.4119,
+          "per_world_net_intake": [
+            1.5089,
+            1.6079,
+            0.6073,
+            -0.857,
+            1.4635,
+            3.827,
+            2.3403,
+            2.3816,
+            1.3151,
+            2.454
+          ],
+          "per_world_food_precision": [
+            0.7247,
+            0.6023,
+            0.5157,
+            0.3563,
+            0.6049,
+            0.7013,
+            0.6439,
+            0.6799,
+            0.6942,
+            0.6796
+          ],
+          "per_world_toxin_hits": [
+            3.0625,
+            8.75,
+            9.625,
+            9.9375,
+            7.0625,
+            8.625,
+            9.4375,
+            6.5625,
+            3.9375,
+            7.25
+          ],
+          "per_world_trust_honest": [
+            0.4566,
+            0.3461,
+            0.4092,
+            0.4546,
+            0.4185,
+            0.5958,
+            0.317,
+            0.4536,
+            0.4401,
+            0.3404
+          ],
+          "per_world_trust_deceptive": [
+            0.4,
+            0.0359,
+            -0.152,
+            -0.1755,
+            -0.062,
+            0.3037,
+            -0.0908,
+            0.0422,
+            -0.008,
+            -0.1804
+          ],
+          "per_world_trust_gap": [
+            0.0566,
+            0.3102,
+            0.5612,
+            0.63,
+            0.4805,
+            0.2921,
+            0.4078,
+            0.4115,
+            0.4482,
+            0.5209
+          ]
+        },
+        "tripartite_adc": {
+          "mode": "tripartite_adc",
+          "mean_net_intake": 3.0157,
+          "std_net_intake": 1.2156,
+          "mean_food_precision": 0.6919,
+          "mean_toxin_hits_per_agent": 7.6687,
+          "mean_trust_honest": 0.5041,
+          "mean_trust_deceptive": -0.1355,
+          "mean_trust_gap": 0.6396,
+          "per_world_net_intake": [
+            3.9522,
+            1.9341,
+            2.1477,
+            1.4772,
+            3.4886,
+            1.203,
+            3.306,
+            4.2186,
+            4.5436,
+            3.8858
+          ],
+          "per_world_food_precision": [
+            0.7867,
+            0.6334,
+            0.6731,
+            0.5864,
+            0.7121,
+            0.5686,
+            0.7599,
+            0.6895,
+            0.7751,
+            0.7343
+          ],
+          "per_world_toxin_hits": [
+            4.625,
+            8.5,
+            6.3125,
+            9.125,
+            8.0625,
+            10.8125,
+            4.9375,
+            10.75,
+            6.4375,
+            7.125
+          ],
+          "per_world_trust_honest": [
+            0.5275,
+            0.4117,
+            0.5115,
+            0.6828,
+            0.1972,
+            0.462,
+            0.4437,
+            0.6274,
+            0.781,
+            0.3962
+          ],
+          "per_world_trust_deceptive": [
+            0.4,
+            -0.3684,
+            -0.1153,
+            -0.3254,
+            -0.0241,
+            -0.2463,
+            -0.6306,
+            0.1385,
+            0.2649,
+            -0.4481
+          ],
+          "per_world_trust_gap": [
+            0.1275,
+            0.7801,
+            0.6268,
+            1.0082,
+            0.2213,
+            0.7083,
+            1.0744,
+            0.4888,
+            0.5161,
+            0.8443
+          ]
+        }
+      }
+    }
+  }
+}

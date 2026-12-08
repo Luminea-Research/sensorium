@@ -1,0 +1,22 @@
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Python runtime
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+_r2_ckpts/
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store

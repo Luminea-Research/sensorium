@@ -1,0 +1,555 @@
+{
+  "phase": "Phase IV \u2014 Orthogonal Ecological Amplifier Ablations & 2x2 Neuro-Symbolic Interaction",
+  "seed_partition": "PILOT_WORLD_SEEDS",
+  "seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010
+  ],
+  "device": {
+    "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "backend": "cuda",
+    "cuda_version": "12.4",
+    "peak_vram_mb": 349.67
+  },
+  "total_elapsed_seconds": 169.5,
+  "regime_shock_single_factor_ablation": {
+    "A6_no_shock": {
+      "innate_only_post_shock_mean": 0.306,
+      "plastic_post_shock_mean": 0.5496,
+      "plasticity_advantage_mean": 0.2436,
+      "wilcoxon_two_sided_p": 0.105469,
+      "power_80pct": {
+        "mean_diff": 0.2436,
+        "std_diff": 0.38343,
+        "cohens_dz": 0.6353,
+        "required_k_80pct": 22
+      },
+      "per_world": {
+        "innate_only_no_plasticity": [
+          0.3449,
+          0.687,
+          0.5945,
+          0.5699,
+          0.5651,
+          -0.7244,
+          -0.0994,
+          0.5169,
+          0.6027,
+          0.0027
+        ],
+        "plastic_level1_enabled": [
+          0.7167,
+          0.5163,
+          0.1851,
+          0.6452,
+          1.2534,
+          0.091,
+          0.2366,
+          0.5624,
+          0.7342,
+          0.555
+        ]
+      }
+    },
+    "with_regime_shock": {
+      "innate_only_post_shock_mean": -0.2348,
+      "plastic_post_shock_mean": 0.1435,
+      "plasticity_advantage_mean": 0.3783,
+      "wilcoxon_two_sided_p": 0.019531,
+      "power_80pct": {
+        "mean_diff": 0.37829,
+        "std_diff": 0.469798,
+        "cohens_dz": 0.8052,
+        "required_k_80pct": 15
+      },
+      "per_world": {
+        "innate_only_no_plasticity": [
+          0.0735,
+          -0.8432,
+          0.1964,
+          -1.0624,
+          -0.0913,
+          -0.1179,
+          0.2888,
+          -0.353,
+          -0.3875,
+          -0.0513
+        ],
+        "plastic_level1_enabled": [
+          -0.0704,
+          0.0191,
+          0.1767,
+          0.3606,
+          0.0161,
+          0.125,
+          0.5592,
+          0.2646,
+          -0.0944,
+          0.0785
+        ]
+      }
+    }
+  },
+  "red_queen_pathogen_single_factor_ablation": {
+    "A5_no_pathogen": {
+      "arms": {
+        "A2_asexual": {
+          "final_mean_energy": 0.9898,
+          "final_phenotypic_diversity": 0.3846,
+          "final_mean_pathogen_drain": 0.0,
+          "per_world_final_energy": [
+            1.0837,
+            1.0533,
+            1.3672,
+            0.4934,
+            1.3034,
+            0.3207,
+            1.3125,
+            0.6155,
+            2.0553,
+            0.2929
+          ],
+          "per_world_diversity": [
+            0.1573,
+            0.3907,
+            0.4253,
+            0.4599,
+            0.4834,
+            0.2948,
+            0.3519,
+            0.539,
+            0.3995,
+            0.3444
+          ]
+        },
+        "A3_aligned": {
+          "final_mean_energy": 0.6978,
+          "final_phenotypic_diversity": 0.4746,
+          "final_mean_pathogen_drain": 0.0,
+          "per_world_final_energy": [
+            0.8021,
+            0.6551,
+            0.197,
+            0.3381,
+            0.5673,
+            0.5348,
+            0.2443,
+            1.1929,
+            0.3476,
+            2.0988
+          ],
+          "per_world_diversity": [
+            0.5035,
+            0.4754,
+            0.5154,
+            0.2745,
+            0.4567,
+            0.5307,
+            0.4722,
+            0.5193,
+            0.4555,
+            0.543
+          ]
+        }
+      },
+      "sexual_vs_asexual_energy_diff_mean": -0.292,
+      "wilcoxon_two_sided_p": 0.322266,
+      "power_80pct": {
+        "mean_diff": -0.29199,
+        "std_diff": 1.001022,
+        "cohens_dz": 0.2917,
+        "required_k_80pct": 95
+      }
+    },
+    "with_red_queen_pathogen": {
+      "arms": {
+        "A2_asexual": {
+          "final_mean_energy": 0.8615,
+          "final_phenotypic_diversity": 0.3742,
+          "final_mean_pathogen_drain": 0.0677,
+          "per_world_final_energy": [
+            0.9499,
+            0.6832,
+            1.4091,
+            0.5262,
+            1.2205,
+            0.993,
+            1.2649,
+            0.5031,
+            0.4983,
+            0.5664
+          ],
+          "per_world_diversity": [
+            0.1651,
+            0.3934,
+            0.4152,
+            0.3079,
+            0.4834,
+            0.1439,
+            0.3833,
+            0.6188,
+            0.4662,
+            0.3649
+          ]
+        },
+        "A3_aligned": {
+          "final_mean_energy": 0.8198,
+          "final_phenotypic_diversity": 0.4386,
+          "final_mean_pathogen_drain": 0.0225,
+          "per_world_final_energy": [
+            0.7809,
+            0.6108,
+            0.1956,
+            0.7149,
+            0.5502,
+            0.7072,
+            0.2042,
+            1.9201,
+            0.4218,
+            2.0919
+          ],
+          "per_world_diversity": [
+            0.5137,
+            0.4954,
+            0.5154,
+            0.2542,
+            0.3557,
+            0.4858,
+            0.3699,
+            0.4058,
+            0.4473,
+            0.543
+          ]
+        }
+      },
+      "sexual_vs_asexual_energy_diff_mean": -0.0417,
+      "wilcoxon_two_sided_p": 0.695312,
+      "power_80pct": {
+        "mean_diff": -0.0417,
+        "std_diff": 0.914182,
+        "cohens_dz": 0.0456,
+        "required_k_80pct": 200
+      }
+    }
+  },
+  "neuro_symbolic_2x2_factorial": {
+    "cells": {
+      "N0_S0_A0_static": {
+        "cell_name": "N0_S0_A0_static",
+        "neural_enabled": false,
+        "symbolic_enabled": false,
+        "mean_total_intake": -0.0209,
+        "mean_pre_shock_intake": -0.0161,
+        "mean_post_shock_intake": -0.0048,
+        "mean_post_shock_precision": 0.4905,
+        "mean_accepted_rule_revisions": 0.0,
+        "per_world_total_intake": [
+          -0.1311,
+          0.0149,
+          0.0818,
+          -0.1869,
+          0.0405,
+          0.0374,
+          0.0501,
+          -0.0534,
+          -0.0475,
+          -0.0151
+        ],
+        "per_world_post_shock_intake": [
+          -0.0842,
+          -0.0778,
+          0.0338,
+          -0.0421,
+          0.0857,
+          0.0616,
+          0.0241,
+          -0.0272,
+          -0.0297,
+          0.0076
+        ]
+      },
+      "N0_S1_A8_symbolic": {
+        "cell_name": "N0_S1_A8_symbolic",
+        "neural_enabled": false,
+        "symbolic_enabled": true,
+        "mean_total_intake": 0.9863,
+        "mean_pre_shock_intake": 0.7462,
+        "mean_post_shock_intake": 0.2401,
+        "mean_post_shock_precision": 0.5734,
+        "mean_accepted_rule_revisions": 2.12,
+        "per_world_total_intake": [
+          0.9276,
+          0.9104,
+          1.0501,
+          1.0536,
+          0.7361,
+          0.8436,
+          1.6375,
+          1.1706,
+          1.021,
+          0.512
+        ],
+        "per_world_post_shock_intake": [
+          0.2058,
+          0.2491,
+          0.4575,
+          0.1982,
+          0.3495,
+          0.1039,
+          0.3549,
+          0.1106,
+          0.2994,
+          0.072
+        ]
+      },
+      "N1_S0_Path2_neural": {
+        "cell_name": "N1_S0_Path2_neural",
+        "neural_enabled": true,
+        "symbolic_enabled": false,
+        "mean_total_intake": 0.5794,
+        "mean_pre_shock_intake": 0.6484,
+        "mean_post_shock_intake": -0.069,
+        "mean_post_shock_precision": 0.4758,
+        "mean_accepted_rule_revisions": 0.0,
+        "per_world_total_intake": [
+          0.6632,
+          0.4767,
+          0.1374,
+          0.6883,
+          0.746,
+          0.7273,
+          0.4507,
+          0.4488,
+          0.8028,
+          0.6525
+        ],
+        "per_world_post_shock_intake": [
+          -0.1294,
+          -0.1224,
+          -0.3042,
+          0.0604,
+          0.0236,
+          0.1246,
+          -0.1917,
+          -0.1182,
+          0.0175,
+          -0.0502
+        ]
+      },
+      "N1_S1_A9_hybrid": {
+        "cell_name": "N1_S1_A9_hybrid",
+        "neural_enabled": true,
+        "symbolic_enabled": true,
+        "mean_total_intake": 0.6497,
+        "mean_pre_shock_intake": 0.5877,
+        "mean_post_shock_intake": 0.062,
+        "mean_post_shock_precision": 0.5305,
+        "mean_accepted_rule_revisions": 2.1,
+        "per_world_total_intake": [
+          0.6131,
+          1.0204,
+          0.3432,
+          0.5926,
+          0.5781,
+          0.6871,
+          0.4772,
+          0.8293,
+          0.538,
+          0.8178
+        ],
+        "per_world_post_shock_intake": [
+          0.0904,
+          0.0975,
+          0.008,
+          0.0769,
+          0.0703,
+          0.1277,
+          -0.0274,
+          0.1534,
+          -0.0886,
+          0.1117
+        ]
+      }
+    },
+    "factorial_effects_total_intake": {
+      "main_effect_neural": {
+        "mean": 0.1319,
+        "std": 0.2752,
+        "wilcoxon_two_sided_p": 0.322266,
+        "ttest_two_sided_p": 0.164059,
+        "power_80pct": {
+          "mean_diff": 0.131865,
+          "std_diff": 0.275232,
+          "cohens_dz": 0.4791,
+          "required_k_80pct": 37
+        },
+        "per_world": [
+          0.2399,
+          0.2859,
+          -0.3257,
+          0.2071,
+          0.2737,
+          0.2667,
+          -0.3798,
+          0.0804,
+          0.1837,
+          0.4867
+        ]
+      },
+      "main_effect_symbolic": {
+        "mean": 0.5387,
+        "std": 0.1927,
+        "wilcoxon_two_sided_p": 0.001953,
+        "ttest_two_sided_p": 1e-05,
+        "power_80pct": {
+          "mean_diff": 0.538745,
+          "std_diff": 0.192748,
+          "cohens_dz": 2.7951,
+          "required_k_80pct": 5
+        },
+        "per_world": [
+          0.5043,
+          0.7196,
+          0.5871,
+          0.5724,
+          0.2638,
+          0.383,
+          0.8069,
+          0.8023,
+          0.4019,
+          0.3462
+        ]
+      },
+      "interaction_beta12": {
+        "mean": -0.9369,
+        "std": 0.4029,
+        "wilcoxon_two_sided_p": 0.001953,
+        "ttest_two_sided_p": 4.3e-05,
+        "power_80pct": {
+          "mean_diff": -0.93687,
+          "std_diff": 0.402947,
+          "cohens_dz": 2.325,
+          "required_k_80pct": 5
+        },
+        "per_world": [
+          -1.1088,
+          -0.3518,
+          -0.7625,
+          -1.3362,
+          -0.8635,
+          -0.8464,
+          -1.5609,
+          -0.8435,
+          -1.3333,
+          -0.3618
+        ]
+      },
+      "hybrid_vs_neural_alone": {
+        "mean": 0.0703,
+        "std": 0.2523,
+        "wilcoxon_two_sided_p": 0.695312,
+        "ttest_two_sided_p": 0.401116,
+        "power_80pct": {
+          "mean_diff": 0.07031,
+          "std_diff": 0.252307,
+          "cohens_dz": 0.2787,
+          "required_k_80pct": 104
+        },
+        "per_world": [
+          -0.0501,
+          0.5437,
+          0.2058,
+          -0.0957,
+          -0.1679,
+          -0.0402,
+          0.0265,
+          0.3805,
+          -0.2648,
+          0.1653
+        ]
+      },
+      "hybrid_vs_symbolic_alone": {
+        "mean": -0.3366,
+        "std": 0.4122,
+        "wilcoxon_two_sided_p": 0.019531,
+        "ttest_two_sided_p": 0.029609,
+        "power_80pct": {
+          "mean_diff": -0.33657,
+          "std_diff": 0.412241,
+          "cohens_dz": 0.8164,
+          "required_k_80pct": 14
+        },
+        "per_world": [
+          -0.3145,
+          0.11,
+          -0.7069,
+          -0.461,
+          -0.158,
+          -0.1565,
+          -1.1603,
+          -0.3413,
+          -0.483,
+          0.3058
+        ]
+      }
+    },
+    "factorial_effects_post_shock_intake": {
+      "interaction_beta12_post_shock": {
+        "mean": -0.1139,
+        "std": 0.1641,
+        "wilcoxon_two_sided_p": 0.064453,
+        "ttest_two_sided_p": 0.05575,
+        "power_80pct": {
+          "mean_diff": -0.11392,
+          "std_diff": 0.164086,
+          "cohens_dz": 0.6943,
+          "required_k_80pct": 19
+        },
+        "per_world": [
+          -0.0702,
+          -0.107,
+          -0.1115,
+          -0.2238,
+          -0.2171,
+          -0.0392,
+          -0.1665,
+          0.1338,
+          -0.4352,
+          0.0975
+        ]
+      },
+      "hybrid_vs_neural_post_shock": {
+        "mean": 0.131,
+        "std": 0.1347,
+        "wilcoxon_two_sided_p": 0.013672,
+        "ttest_two_sided_p": 0.013232,
+        "power_80pct": {
+          "mean_diff": 0.13099,
+          "std_diff": 0.134679,
+          "cohens_dz": 0.9726,
+          "required_k_80pct": 11
+        },
+        "per_world": [
+          0.2198,
+          0.2199,
+          0.3122,
+          0.0165,
+          0.0467,
+          0.0031,
+          0.1643,
+          0.2716,
+          -0.1061,
+          0.1619
+        ]
+      }
+    }
+  }
+}
