@@ -8,10 +8,10 @@ Reads exact empirical metrics and 95% bootstrap confidence intervals from:
   - `v3/results/v3_revision_statistical_supplements.json`
   - `v3/results/v3_round2_controls_and_sensitivity_k30.json`
 
-Generates six localized (EN / DE) academic SVG figures audited for zero text collisions:
-  1. `v3/publication/figures/fig0_architecture_{en,de}.svg`
-  2. `v3/publication/figures/fig1_phase12_embodied_rebasin_{en,de}.svg`
-  3. `v3/publication/figures/fig2_phase34_social_2x2_{en,de}.svg`
+Generates nine localized (EN / DE / ZH) academic SVG figures audited for zero text collisions:
+  1. `v3/publication/figures/fig0_architecture_{en,de,zh}.svg`
+  2. `v3/publication/figures/fig1_phase12_embodied_rebasin_{en,de,zh}.svg`
+  3. `v3/publication/figures/fig2_phase34_social_2x2_{en,de,zh}.svg`
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ V3_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = V3_ROOT / "results"
 FIG_DIR = V3_ROOT / "publication" / "figures"
 
-FONT_STACK = "Segoe UI, Helvetica, Arial, sans-serif"
+FONT_STACK = "Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans SC, Helvetica, Arial, sans-serif"
 
 
 def _boot_ci95(vals: list[float], seed: int = 20261208, n_boot: int = 10_000) -> tuple[float, float, float]:
@@ -42,7 +42,9 @@ def _boot_ci95(vals: list[float], seed: int = 20261208, n_boot: int = 10_000) ->
 def _estimate_text_px(text: str, font_size: float, bold: bool = False) -> float:
     w = 0.0
     for ch in text:
-        if ch.isupper() or ch in ("M", "W", "@", "%", "Ø", "Δ", "±", "⊗"):
+        if ord(ch) >= 0x2E80:
+            w += font_size * 1.02
+        elif ch.isupper() or ch in ("M", "W", "@", "%", "Ø", "Δ", "±", "⊗"):
             w += font_size * 0.65
         elif ch in ("i", "l", "I", "1", ".", ",", ":", ";", "·", " ", "!", "|", "(", ")", "[", "]", "/", "-", "+"):
             w += font_size * 0.33
@@ -196,57 +198,66 @@ def _draw_ci_bar_row(
     )
 
 
+def _tr(lang: str, en: str, de: str, zh: str) -> str:
+    if lang == "de":
+        return de
+    if lang == "zh":
+        return zh
+    return en
+
+
 def build_fig0_architecture(lang: str) -> str:
-    de = lang == "de"
-    title = (
-        "Abbildung 1 · Sensorium-Architektur: Kompilierung des 302-Gen-Entwicklungsgenoms in das 16.956-Synapsen-Weltmodell"
-        if de
-        else "Figure 1 · Sensorium Architecture: Compilation of the 302-Gene Developmental Genome Into the 16,956-Synapse World Model"
+    title = _tr(
+        lang,
+        "Figure 1 · Sensorium Architecture: Compilation of the 302-Gene Developmental Genome Into the 16,956-Synapse World Model",
+        "Abbildung 1 · Sensorium-Architektur: Kompilierung des 302-Gen-Entwicklungsgenoms in das 16.956-Synapsen-Weltmodell",
+        "图 1 · Sensorium 模型架构：302 基因发育基因组编译为 16,956 突触可塑前向世界模型",
     )
-    sub = (
-        "Bei Geburt (t = 0) kompilieren 302 vererbbare Gene in W_innate (6 aktive GRU-Moden in Kanal 0..5); alle 16.956 Lerngewichte dW_fast starten bei 0"
-        if de
-        else "At birth (t = 0), 302 heritable genes compile into W_innate (6 active GRU modes in slots 0..5); all 16,956 plastic offsets dW_fast reset to 0"
+    sub = _tr(
+        lang,
+        "At birth (t = 0), 302 heritable genes compile into W_innate (6 active GRU modes in slots 0..5); all 16,956 plastic offsets dW_fast reset to 0",
+        "Bei Geburt (t = 0) kompilieren 302 vererbbare Gene in W_innate (6 aktive GRU-Moden in Kanal 0..5); alle 16.956 Lerngewichte dW_fast starten bei 0",
+        "出生时 (t = 0)，302 个可遗传基因编译入先天权重 W_innate（6 个活跃 GRU 模态占单元 0..5）；全部 16,956 个可塑偏置 dW_fast 归零",
     )
 
-    c1_hdr = "1. Individuelle Sensorik M_i" if de else "1. Individual Sensors M_i"
-    c1_l1 = "2D-Arena: S = 4 Spektralbänder" if de else "2D Arena: S = 4 spectral bands"
-    c1_l2 = "||s_food|| = ||s_tox|| = 1 (normgleich)" if de else "||s_food|| = ||s_tox|| = 1 (equal norm)"
-    c1_l3 = "Sichtweite R_i & Rauschen sigma_i" if de else "Visual range R_i & noise sigma_i"
-    c1_l4 = "Montagewinkel d_psi_i (K = 12 Sekt.)" if de else "Mount offset d_psi_i (K = 12 sectors)"
-    c1_l5 = "4x4-Mischmatrix D_i, Offset b_i" if de else "4x4 mixing matrix D_i, bias b_i"
-    c1_l6 = "Verzögerung tau_i in {0, 1, 2} Ticks" if de else "Ring-buffer delay tau_i in {0, 1, 2}"
-    c1_l7 = "+ P = 5 Propriozeption (Wand, v_ego)" if de else "+ P = 5 proprioception (walls, v_ego)"
-    c1_out = "Beobachtung o_{i,t} in [-1, 1]^53" if de else "Observation o_{i,t} in [-1, 1]^53"
+    c1_hdr = _tr(lang, "1. Individual Sensors M_i", "1. Individuelle Sensorik M_i", "1. 个体传感器形态 M_i")
+    c1_l1 = _tr(lang, "2D Arena: S = 4 spectral bands", "2D-Arena: S = 4 Spektralbänder", "二维场地：S = 4 个光谱通道")
+    c1_l2 = _tr(lang, "||s_food|| = ||s_tox|| = 1 (equal norm)", "||s_food|| = ||s_tox|| = 1 (normgleich)", "||s_food|| = ||s_tox|| = 1（等范数光谱）")
+    c1_l3 = _tr(lang, "Visual range R_i & noise sigma_i", "Sichtweite R_i & Rauschen sigma_i", "感知半径 R_i 与受体噪声 sigma_i")
+    c1_l4 = _tr(lang, "Mount offset d_psi_i (K = 12 sectors)", "Montagewinkel d_psi_i (K = 12 Sekt.)", "安装偏角 d_psi_i（K = 12 个扇区）")
+    c1_l5 = _tr(lang, "4x4 mixing matrix D_i, bias b_i", "4x4-Mischmatrix D_i, Offset b_i", "4x4 混频矩阵 D_i 与偏置 b_i")
+    c1_l6 = _tr(lang, "Ring-buffer delay tau_i in {0, 1, 2}", "Verzögerung tau_i in {0, 1, 2} Ticks", "传导延迟 tau_i in {0, 1, 2} 步")
+    c1_l7 = _tr(lang, "+ P = 5 proprioception (walls, v_ego)", "+ P = 5 Propriozeption (Wand, v_ego)", "+ P = 5 本体感觉（边界与速度）")
+    c1_out = _tr(lang, "Observation o_{i,t} in [-1, 1]^53", "Beobachtung o_{i,t} in [-1, 1]^53", "观测向量 o_{i,t} in [-1, 1]^53")
 
-    c2_hdr = "2. Entwicklungsgenom (302 Gene)" if de else "2. Developmental Genome (302 Genes)"
-    c2_l1 = "M1 Spektralfilter: 4x3 + 3 = 15 Gene" if de else "M1 Cone filters: 4x3 + 3 = 15 genes"
-    c2_l2 = "   -> Symmetriegruppe B_3 ({+-1}^3 x S_3)" if de else "   -> Signed symmetry B_3 ({+-1}^3 x S_3)"
-    c2_l3 = "M2a Harmonische GRU-Moden (M = 6):" if de else "M2a Harmonic GRU modes (M = 6):"
-    c2_l4 = "   in 14x6, rec 6x18, act 2x18, b 18" if de else "   in 14x6, rec 6x18, act 2x18, b 18"
-    c2_l5 = "   = 246 Gene -> Symmetrie S_6" if de else "   = 246 genes -> Mode symmetry S_6"
-    c2_l6 = "M2b Fluss- & Valenz-Priors: 37 Gene" if de else "M2b Flow & valence priors: 37 genes"
-    c2_l7 = "Meta-Lernraten log_lr: 4 Gene" if de else "Meta-learning rates log_lr: 4 genes"
-    c2_out = "Nicht-Lamarcksch: dW_fast(t=0) = 0" if de else "Non-Lamarckian: dW_fast(t=0) = 0"
+    c2_hdr = _tr(lang, "2. Developmental Genome (302 Genes)", "2. Entwicklungsgenom (302 Gene)", "2. 发育基因组（共 302 个基因）")
+    c2_l1 = _tr(lang, "M1 Cone filters: 4x3 + 3 = 15 genes", "M1 Spektralfilter: 4x3 + 3 = 15 Gene", "M1 视锥滤波器：4x3 + 3 = 15 基因")
+    c2_l2 = _tr(lang, "   -> Signed symmetry B_3 ({+-1}^3 x S_3)", "   -> Symmetriegruppe B_3 ({+-1}^3 x S_3)", "   -> 带符号置换对称群 B_3")
+    c2_l3 = _tr(lang, "M2a Harmonic GRU modes (M = 6):", "M2a Harmonische GRU-Moden (M = 6):", "M2a 空间谐波 GRU 模态 (M = 6)：")
+    c2_l4 = _tr(lang, "   in 14x6, rec 6x18, act 2x18, b 18", "   in 14x6, rec 6x18, act 2x18, b 18", "   in 14x6, rec 6x18, act 2x18, b 18")
+    c2_l5 = _tr(lang, "   = 246 genes -> Mode symmetry S_6", "   = 246 Gene -> Symmetrie S_6", "   = 246 基因 -> 模态置换群 S_6")
+    c2_l6 = _tr(lang, "M2b Flow & valence priors: 37 genes", "M2b Fluss- & Valenz-Priors: 37 Gene", "M2b 光流与效价先验：37 基因")
+    c2_l7 = _tr(lang, "Meta-learning rates log_lr: 4 genes", "Meta-Lernraten log_lr: 4 Gene", "元学习率参数 log_lr：4 基因")
+    c2_out = _tr(lang, "Non-Lamarckian: dW_fast(t=0) = 0", "Nicht-Lamarcksch: dW_fast(t=0) = 0", "非拉马克遗传：dW_fast(t=0) = 0")
 
-    c3_hdr = "3. Weltmodell (W_innate + dW_fast)" if de else "3. World Model (W_innate + dW_fast)"
-    c3_l1 = "M1 Photorezeptoren (15 Synapsen)" if de else "M1 Photoreceptors (15 synapses)"
-    c3_l2 = "   12 Sektoren x 3 Zapfen -> c_flat (36)" if de else "   12 sectors x 3 cones -> c_flat (36)"
-    c3_l3 = "M2a Encoder 41->32 (1.344 Synapsen)" if de else "M2a Encoder 41->32 (1,344 synapses)"
-    c3_g0 = "32-Unit-GRU (6.432) & Readout (528):" if de else "32-Unit GRU (6,432) & Readout (528):"
-    c3_g1 = "Kanal 0..5: 6 kompilierte Gen-Moden" if de else "Units 0..5: 6 compiled innate modes"
-    c3_g2 = "Kanal 6..31: W_innate=0, frei für dW_fast" if de else "Units 6..31: W_innate=0, plastic capacity"
-    c3_out = "Gedächtnis h_proj in [-1, 1]^16" if de else "Memory readout h_proj in [-1, 1]^16"
+    c3_hdr = _tr(lang, "3. World Model (W_innate + dW_fast)", "3. Weltmodell (W_innate + dW_fast)", "3. 世界模型 (W_innate + dW_fast)")
+    c3_l1 = _tr(lang, "M1 Photoreceptors (15 synapses)", "M1 Photorezeptoren (15 Synapsen)", "M1 光感受器层（15 个可塑参数）")
+    c3_l2 = _tr(lang, "   12 sectors x 3 cones -> c_flat (36)", "   12 Sektoren x 3 Zapfen -> c_flat (36)", "   12 扇区 x 3 视锥 -> c_flat (36)")
+    c3_l3 = _tr(lang, "M2a Encoder 41->32 (1,344 synapses)", "M2a Encoder 41->32 (1.344 Synapsen)", "M2a 编码层 41->32（1,344 参数）")
+    c3_g0 = _tr(lang, "32-Unit GRU (6,432) & Readout (528):", "32-Unit-GRU (6.432) & Readout (528):", "32 单元 GRU (6,432) 与读出层 (528)：")
+    c3_g1 = _tr(lang, "Units 0..5: 6 compiled innate modes", "Kanal 0..5: 6 kompilierte Gen-Moden", "单元 0..5：6 个先天编译模态")
+    c3_g2 = _tr(lang, "Units 6..31: W_innate=0, plastic capacity", "Kanal 6..31: W_innate=0, frei für dW_fast", "单元 6..31：W_innate=0，后天可塑容量")
+    c3_out = _tr(lang, "Memory readout h_proj in [-1, 1]^16", "Gedächtnis h_proj in [-1, 1]^16", "记忆读出向量 h_proj in [-1, 1]^16")
 
-    c4_hdr = "4. Bilineare Köpfe M2b (8.637 Syn.)" if de else "4. Bilinear Heads M2b (8,637 Syn.)"
-    c4_l1 = "Efferenz u_aug = [u_x, u_y, 1]^T in R^3" if de else "Efference u_aug = [u_x, u_y, 1]^T in R^3"
-    c4_l2 = "Beobachtungskopf (8.480 Synapsen):" if de else "Forward Obs. Head (8,480 synapses):"
-    c4_l3 = "   (phi_fwd[53] (x) u_aug[3]) W_fwd -> o_hat" if de else "   (phi_fwd[53] (x) u_aug[3]) W_fwd -> o_hat"
-    c4_l4 = "Valenzkopf (157 Synapsen):" if de else "Metabolic Valence Head (157 synapses):"
-    c4_l5 = "   (phi_val[52] (x) u_aug[3]) W_val -> e_hat" if de else "   (phi_val[52] (x) u_aug[3]) W_val -> e_hat"
-    c4_l6 = "Bei u = (0,0) lernt nur die [1]-Spalte;" if de else "If u = (0,0), only [1]-column updates;"
-    c4_l7 = "kürzt sich in f(u_a) - f(u_b) exakt weg" if de else "cancels identically in f(u_a) - f(u_b)"
-    c4_out = "Gesamt: 16.956 plastische Parameter" if de else "Total: 16,956 plastic parameters"
+    c4_hdr = _tr(lang, "4. Bilinear Heads M2b (8,637 Syn.)", "4. Bilineare Köpfe M2b (8.637 Syn.)", "4. 双线性预测头 M2b（8,637 参数）")
+    c4_l1 = _tr(lang, "Efference u_aug = [u_x, u_y, 1]^T in R^3", "Efferenz u_aug = [u_x, u_y, 1]^T in R^3", "运动副本 u_aug = [u_x, u_y, 1]^T")
+    c4_l2 = _tr(lang, "Forward Obs. Head (8,480 synapses):", "Beobachtungskopf (8.480 Synapsen):", "前向观测预测头（8,480 参数）：")
+    c4_l3 = _tr(lang, "   (phi_fwd[53] (x) u_aug[3]) W_fwd -> o_hat", "   (phi_fwd[53] (x) u_aug[3]) W_fwd -> o_hat", "   (phi_fwd[53] (x) u_aug[3]) W_fwd -> o_hat")
+    c4_l4 = _tr(lang, "Metabolic Valence Head (157 synapses):", "Valenzkopf (157 Synapsen):", "能量效价预测头（157 参数）：")
+    c4_l5 = _tr(lang, "   (phi_val[52] (x) u_aug[3]) W_val -> e_hat", "   (phi_val[52] (x) u_aug[3]) W_val -> e_hat", "   (phi_val[52] (x) u_aug[3]) W_val -> e_hat")
+    c4_l6 = _tr(lang, "If u = (0,0), only [1]-column updates;", "Bei u = (0,0) lernt nur die [1]-Spalte;", "若 u = (0,0)，仅常数列 [1] 更新；")
+    c4_l7 = _tr(lang, "cancels identically in f(u_a) - f(u_b)", "kürzt sich in f(u_a) - f(u_b) exakt weg", "在动作差分 f(u_a)-f(u_b) 中恒等抵消")
+    c4_out = _tr(lang, "Total: 16,956 plastic parameters", "Gesamt: 16.956 plastische Parameter", "总计：16,956 个可塑突触参数")
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" font-family="{FONT_STACK}">
   <rect x="0" y="0" width="1040" height="318" fill="#ffffff"/>
@@ -321,7 +332,6 @@ def build_fig0_architecture(lang: str) -> str:
 
 
 def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
-    de = lang == "de"
     s1 = p1_rev["summary"]
     p2_ci = supp["phase2"]["arm_ci95"]
     r2_p1 = r2["phase1_efference_controls"]["per_seed_series"]
@@ -337,32 +347,45 @@ def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
     nr_bir_m, nr_bir_lo, nr_bir_hi = _boot_ci95(r2_p2["A4_naive_no_relabel"]["gf_birth_net"], seed=20261215)
     sa_bir_m, sa_bir_lo, sa_bir_hi = _boot_ci95(r2_p2["A4_naive_single_ancestor"]["gf_birth_net"], seed=20261216)
 
-    title = (
-        "Abbildung 2 · Phasen I & II (je k = 30 Welten): Efferenzkopie-Kontrollen & Rekombination nach Abstammung"
-        if de
-        else "Figure 2 · Phases I & II (k = 30 Worlds Each): Efference-Copy Controls & Recombination by Ancestry"
+    title = _tr(
+        lang,
+        "Figure 2 · Phases I & II (k = 30 Worlds Each): Efference-Copy Controls & Recombination by Ancestry",
+        "Abbildung 2 · Phasen I & II (je k = 30 Welten): Efferenzkopie-Kontrollen & Rekombination nach Abstammung",
+        "图 2 · 阶段 I 与阶段 II（各 k = 30 个留出世界）：运动指令副本对照与不同谱系来源下的神经重组",
     )
-    sub = (
-        "Mittelwerte über k = 30 unabhängige Holdout-Welten mit 95%-Bootstrap-Konfidenzintervallen (10.000 Ziehungen)"
-        if de
-        else "Means across k = 30 independent holdout worlds with 95% bootstrap confidence intervals (10,000 resamples)"
+    sub = _tr(
+        lang,
+        "Means across k = 30 independent holdout worlds with 95% bootstrap confidence intervals (10,000 resamples)",
+        "Mittelwerte über k = 30 unabhängige Holdout-Welten mit 95%-Bootstrap-Konfidenzintervallen (10.000 Ziehungen)",
+        "k = 30 个独立留出世界的均值及 95% 自助法置信区间（10,000 次重采样）",
     )
 
-    p1_hdr = (
-        "A · Phase I: Sensomotorische Kalibrierung (Seeds 95.001–95.030)"
-        if de
-        else "A · Phase I: Sensorimotor Calibration (Seeds 95,001–95,030)"
+    p1_hdr = _tr(
+        lang,
+        "A · Phase I: Sensorimotor Calibration (Seeds 95,001–95,030)",
+        "A · Phase I: Sensomotorische Kalibrierung (Seeds 95.001–95.030)",
+        "A · 阶段 I：感觉运动校准（种子 95,001–95,030）",
     )
-    p1_sub1 = "1. Netto-Energieaufnahme in neuer Testarena" if de else "1. Net Energy Intake in Unseen Test Arena"
-    p1_sub2 = "2. Spiegel-Kontingenztest (Zufall = 50%)" if de else "2. Mirror Motor-Contingency Accuracy (Chance = 50%)"
+    p1_sub1 = _tr(
+        lang,
+        "1. Net Energy Intake in Unseen Test Arena",
+        "1. Netto-Energieaufnahme in neuer Testarena",
+        "1. 新测试场地中的净能量摄取",
+    )
+    p1_sub2 = _tr(
+        lang,
+        "2. Mirror Motor-Contingency Accuracy (Chance = 50%)",
+        "2. Spiegel-Kontingenztest (Zufall = 50%)",
+        "2. 镜面运动关联判别准确率（随机水平 = 50%）",
+    )
 
     p1_net_tuples = [
-        ("Active Closed-Loop" if not de else "Aktiv (Closed-Loop)", s1["active_closed_loop"]["foraging_net_intake_mean"], s1["active_closed_loop"]["foraging_net_intake_ci95_low"], s1["active_closed_loop"]["foraging_net_intake_ci95_high"], "#0f766e"),
-        ("Efference-Yoked (true u)" if not de else "Gondel + Efferenzkopie", eff_net_m, eff_net_lo, eff_net_hi, "#14b8a6"),
-        ("Open-Loop Random (e=1)" if not de else "Zufalls-Motorik (e=1)", rnd_net_m, rnd_net_lo, rnd_net_hi, "#0ea5e9"),
-        ("Foreign-Sensor Log" if not de else "Fremdsensor-Protokoll", s1["passive_alien_sensor"]["foraging_net_intake_mean"], s1["passive_alien_sensor"]["foraging_net_intake_ci95_low"], s1["passive_alien_sensor"]["foraging_net_intake_ci95_high"], "#64748b"),
-        ("Active-Limb Yoked" if not de else "Gondel (eigene Motorik)", s1["passive_yoked_gondola"]["foraging_net_intake_mean"], s1["passive_yoked_gondola"]["foraging_net_intake_ci95_low"], s1["passive_yoked_gondola"]["foraging_net_intake_ci95_high"], "#0284c7"),
-        ("Motionless / Untrained" if not de else "Bewegungslos / Untrain.", s1["passive_no_motor"]["foraging_net_intake_mean"], s1["passive_no_motor"]["foraging_net_intake_ci95_low"], s1["passive_no_motor"]["foraging_net_intake_ci95_high"], "#94a3b8"),
+        (_tr(lang, "Active Closed-Loop", "Aktiv (Closed-Loop)", "主动闭环控制"), s1["active_closed_loop"]["foraging_net_intake_mean"], s1["active_closed_loop"]["foraging_net_intake_ci95_low"], s1["active_closed_loop"]["foraging_net_intake_ci95_high"], "#0f766e"),
+        (_tr(lang, "Efference-Yoked (true u)", "Gondel + Efferenzkopie", "被动同轨+真实指令副本"), eff_net_m, eff_net_lo, eff_net_hi, "#14b8a6"),
+        (_tr(lang, "Open-Loop Random (e=1)", "Zufalls-Motorik (e=1)", "开环随机探索 (e=1)"), rnd_net_m, rnd_net_lo, rnd_net_hi, "#0ea5e9"),
+        (_tr(lang, "Foreign-Sensor Log", "Fremdsensor-Protokoll", "异体传感器回放"), s1["passive_alien_sensor"]["foraging_net_intake_mean"], s1["passive_alien_sensor"]["foraging_net_intake_ci95_low"], s1["passive_alien_sensor"]["foraging_net_intake_ci95_high"], "#64748b"),
+        (_tr(lang, "Active-Limb Yoked", "Gondel (eigene Motorik)", "被动同轨+解耦动作"), s1["passive_yoked_gondola"]["foraging_net_intake_mean"], s1["passive_yoked_gondola"]["foraging_net_intake_ci95_low"], s1["passive_yoked_gondola"]["foraging_net_intake_ci95_high"], "#0284c7"),
+        (_tr(lang, "Motionless / Untrained", "Bewegungslos / Untrain.", "静止观察 / 未训练"), s1["passive_no_motor"]["foraging_net_intake_mean"], s1["passive_no_motor"]["foraging_net_intake_ci95_low"], s1["passive_no_motor"]["foraging_net_intake_ci95_high"], "#94a3b8"),
     ]
     bars_p1_net = [
         _draw_ci_bar_row(lbl, m, lo, hi, f"{m:+.3f}", 124 + idx * 20, -0.20, 0.65, 190, 416, col, 34, 488, ref_val=0.0)
@@ -370,15 +393,15 @@ def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
     ]
     axis_p1_net = _draw_axis(
         -0.20, 0.65, [-0.2, 0.0, 0.2, 0.4, 0.6], 190, 416, 248, 120, ref_val=0.0,
-        fmt="{:+.1f}", unit_label="Dimensionslose Energieeinheiten" if de else "Dimensionless metabolic energy units"
+        fmt="{:+.1f}", unit_label=_tr(lang, "Dimensionless metabolic energy units", "Dimensionslose Energieeinheiten", "无量纲代谢能量单位")
     )
 
     p1_mir_tuples = [
-        ("Open-Loop Random (e=1)" if not de else "Zufalls-Motorik (e=1)", rnd_mir_m, rnd_mir_lo, rnd_mir_hi, "#0ea5e9"),
-        ("Active Closed-Loop" if not de else "Aktiv (Closed-Loop)", 100.0 * s1["active_closed_loop"]["mirror_self_acc_mean"], 100.0 * s1["active_closed_loop"]["mirror_self_acc_ci95_low"], 100.0 * s1["active_closed_loop"]["mirror_self_acc_ci95_high"], "#0f766e"),
-        ("Efference-Yoked (true u)" if not de else "Gondel + Efferenzkopie", eff_mir_m, eff_mir_lo, eff_mir_hi, "#14b8a6"),
-        ("Active-Limb Yoked" if not de else "Gondel (eigene Motorik)", 100.0 * s1["passive_yoked_gondola"]["mirror_self_acc_mean"], 100.0 * s1["passive_yoked_gondola"]["mirror_self_acc_ci95_low"], 100.0 * s1["passive_yoked_gondola"]["mirror_self_acc_ci95_high"], "#0284c7"),
-        ("Foreign-Sensor / u=0" if not de else "Fremdsensor / u=0", 100.0 * s1["passive_alien_sensor"]["mirror_self_acc_mean"], 100.0 * s1["passive_alien_sensor"]["mirror_self_acc_ci95_low"], 100.0 * s1["passive_alien_sensor"]["mirror_self_acc_ci95_high"], "#94a3b8"),
+        (_tr(lang, "Open-Loop Random (e=1)", "Zufalls-Motorik (e=1)", "开环随机探索 (e=1)"), rnd_mir_m, rnd_mir_lo, rnd_mir_hi, "#0ea5e9"),
+        (_tr(lang, "Active Closed-Loop", "Aktiv (Closed-Loop)", "主动闭环控制"), 100.0 * s1["active_closed_loop"]["mirror_self_acc_mean"], 100.0 * s1["active_closed_loop"]["mirror_self_acc_ci95_low"], 100.0 * s1["active_closed_loop"]["mirror_self_acc_ci95_high"], "#0f766e"),
+        (_tr(lang, "Efference-Yoked (true u)", "Gondel + Efferenzkopie", "被动同轨+真实指令副本"), eff_mir_m, eff_mir_lo, eff_mir_hi, "#14b8a6"),
+        (_tr(lang, "Active-Limb Yoked", "Gondel (eigene Motorik)", "被动同轨+解耦动作"), 100.0 * s1["passive_yoked_gondola"]["mirror_self_acc_mean"], 100.0 * s1["passive_yoked_gondola"]["mirror_self_acc_ci95_low"], 100.0 * s1["passive_yoked_gondola"]["mirror_self_acc_ci95_high"], "#0284c7"),
+        (_tr(lang, "Foreign-Sensor / u=0", "Fremdsensor / u=0", "异体传感器 / u=0"), 100.0 * s1["passive_alien_sensor"]["mirror_self_acc_mean"], 100.0 * s1["passive_alien_sensor"]["mirror_self_acc_ci95_low"], 100.0 * s1["passive_alien_sensor"]["mirror_self_acc_ci95_high"], "#94a3b8"),
     ]
     bars_p1_mir = [
         _draw_ci_bar_row(lbl, m, lo, hi, f"{m:.1f}%", 312 + idx * 20, 35.0, 95.0, 190, 416, col, 34, 488, ref_val=50.0)
@@ -386,24 +409,35 @@ def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
     ]
     axis_p1_mir = _draw_axis(
         35.0, 95.0, [40.0, 50.0, 65.0, 80.0, 95.0], 190, 416, 416, 308, ref_val=50.0,
-        fmt="{:.0f}%", unit_label="Selbst-vs.-Fremd-Trefferrate (%)" if de else "Self-vs.-peer discrimination (%)"
+        fmt="{:.0f}%", unit_label=_tr(lang, "Self-vs.-peer discrimination (%)", "Selbst-vs.-Fremd-Trefferrate (%)", "镜像与同伴判别准确率 (%)")
     )
 
-    p2_hdr = (
-        "B · Phase II: Rekombination & Abstammung (Seeds 90.001–90.030, Gen. 10)"
-        if de
-        else "B · Phase II: Recombination & Ancestry (Seeds 90,001–90,030, Gen. 10)"
+    p2_hdr = _tr(
+        lang,
+        "B · Phase II: Recombination & Ancestry (Seeds 90,001–90,030, Gen. 10)",
+        "B · Phase II: Rekombination & Abstammung (Seeds 90.001–90.030, Gen. 10)",
+        "B · 阶段 II：神经重组与谱系来源（种子 90,001–90,030，第 10 代）",
     )
-    p2_sub1 = "1. Reife-Ertrag (t = T, nach Lebenszeit-Kalibrierung)" if de else "1. Mature Net Intake (t = T, post-calibration)"
-    p2_sub2 = "2. Angeborener Ertrag bei Geburt (t = 0, ohne Lernen)" if de else "2. Innate Net Intake at Birth (t = 0, zero plasticity)"
+    p2_sub1 = _tr(
+        lang,
+        "1. Mature Net Intake (t = T, post-calibration)",
+        "1. Reife-Ertrag (t = T, nach Lebenszeit-Kalibrierung)",
+        "1. 成熟期净能量摄取（t = T，经一生在线校准）",
+    )
+    p2_sub2 = _tr(
+        lang,
+        "2. Innate Net Intake at Birth (t = 0, zero plasticity)",
+        "2. Angeborener Ertrag bei Geburt (t = 0, ohne Lernen)",
+        "2. 出生时先天净能量摄取（t = 0，无在线学习）",
+    )
 
     p2_mat_tuples = [
-        ("Activity-Aligned Blend" if not de else "Aktivitäts-Mittelung", p2_ci["A3_aligned"]["gf_mature_net"]["mean"], p2_ci["A3_aligned"]["gf_mature_net"]["ci95_low"], p2_ci["A3_aligned"]["gf_mature_net"]["ci95_high"], "#0f766e"),
-        ("Clonal Mutation Only" if not de else "Klonale Mutation", p2_ci["A2_asexual"]["gf_mature_net"]["mean"], p2_ci["A2_asexual"]["gf_mature_net"]["ci95_low"], p2_ci["A2_asexual"]["gf_mature_net"]["ci95_high"], "#0284c7"),
-        ("Unaligned (1 Ancestor)" if not de else "Ungeordnet (1 Vorfahr)", sa_mat_m, sa_mat_lo, sa_mat_hi, "#14b8a6"),
-        ("No-Learning Evolution" if not de else "Evolution ohne Lernen", p2_ci["evo_no_plasticity"]["gf_mature_net"]["mean"], p2_ci["evo_no_plasticity"]["gf_mature_net"]["ci95_low"], p2_ci["evo_no_plasticity"]["gf_mature_net"]["ci95_high"], "#f59e0b"),
-        ("Unaligned (No Relabel)" if not de else "Ungeordnet (ohne Umnum.)", nr_mat_m, nr_mat_lo, nr_mat_hi, "#ea580c"),
-        ("Unaligned (Relabeled)" if not de else "Ungeordnet (umnummeriert)", p2_ci["A4_naive"]["gf_mature_net"]["mean"], p2_ci["A4_naive"]["gf_mature_net"]["ci95_low"], p2_ci["A4_naive"]["gf_mature_net"]["ci95_high"], "#dc2626"),
+        (_tr(lang, "Activity-Aligned Blend", "Aktivitäts-Mittelung", "激活对齐权重平均"), p2_ci["A3_aligned"]["gf_mature_net"]["mean"], p2_ci["A3_aligned"]["gf_mature_net"]["ci95_low"], p2_ci["A3_aligned"]["gf_mature_net"]["ci95_high"], "#0f766e"),
+        (_tr(lang, "Clonal Mutation Only", "Klonale Mutation", "无性克隆变异"), p2_ci["A2_asexual"]["gf_mature_net"]["mean"], p2_ci["A2_asexual"]["gf_mature_net"]["ci95_low"], p2_ci["A2_asexual"]["gf_mature_net"]["ci95_high"], "#0284c7"),
+        (_tr(lang, "Unaligned (1 Ancestor)", "Ungeordnet (1 Vorfahr)", "未对齐（单一共同祖先）"), sa_mat_m, sa_mat_lo, sa_mat_hi, "#14b8a6"),
+        (_tr(lang, "No-Learning Evolution", "Evolution ohne Lernen", "无在线学习演化"), p2_ci["evo_no_plasticity"]["gf_mature_net"]["mean"], p2_ci["evo_no_plasticity"]["gf_mature_net"]["ci95_low"], p2_ci["evo_no_plasticity"]["gf_mature_net"]["ci95_high"], "#f59e0b"),
+        (_tr(lang, "Unaligned (No Relabel)", "Ungeordnet (ohne Umnum.)", "未对齐（自然多始祖）"), nr_mat_m, nr_mat_lo, nr_mat_hi, "#ea580c"),
+        (_tr(lang, "Unaligned (Relabeled)", "Ungeordnet (umnummeriert)", "未对齐（强制重编号）"), p2_ci["A4_naive"]["gf_mature_net"]["mean"], p2_ci["A4_naive"]["gf_mature_net"]["ci95_low"], p2_ci["A4_naive"]["gf_mature_net"]["ci95_high"], "#dc2626"),
     ]
     bars_p2_mat = [
         _draw_ci_bar_row(lbl, m, lo, hi, f"{m:+.3f}", 124 + idx * 20, -0.20, 0.75, 704, 934, col, 532, 1002, ref_val=0.0)
@@ -411,15 +445,15 @@ def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
     ]
     axis_p2_mat = _draw_axis(
         -0.20, 0.75, [-0.2, 0.0, 0.2, 0.4, 0.6], 704, 934, 248, 120, ref_val=0.0,
-        fmt="{:+.1f}", unit_label="Reife-Energieaufnahme (Gen. 10)" if de else "Mature net energy intake (Gen. 10)"
+        fmt="{:+.1f}", unit_label=_tr(lang, "Mature net energy intake (Gen. 10)", "Reife-Energieaufnahme (Gen. 10)", "第 10 代成熟期净能量摄取")
     )
 
     p2_bir_tuples = [
-        ("Activity-Aligned (G10)" if not de else "Aktivitäts-Mittelung (G10)", p2_ci["A3_aligned"]["gf_birth_net"]["mean"], p2_ci["A3_aligned"]["gf_birth_net"]["ci95_low"], p2_ci["A3_aligned"]["gf_birth_net"]["ci95_high"], "#0f766e"),
-        ("Clonal Mutation (G10)" if not de else "Klonale Mutation (G10)", p2_ci["A2_asexual"]["gf_birth_net"]["mean"], p2_ci["A2_asexual"]["gf_birth_net"]["ci95_low"], p2_ci["A2_asexual"]["gf_birth_net"]["ci95_high"], "#0284c7"),
-        ("Unaligned (1 Ancestor)" if not de else "Ungeordnet (1 Vorfahr)", sa_bir_m, sa_bir_lo, sa_bir_hi, "#14b8a6"),
-        ("No-Learning Evo. (G10)" if not de else "Evo. ohne Lernen (G10)", p2_ci["evo_no_plasticity"]["gf_birth_net"]["mean"], p2_ci["evo_no_plasticity"]["gf_birth_net"]["ci95_low"], p2_ci["evo_no_plasticity"]["gf_birth_net"]["ci95_high"], "#f59e0b"),
-        ("Unaligned (No Relabel)" if not de else "Ungeordnet (ohne Umnum.)", nr_bir_m, nr_bir_lo, nr_bir_hi, "#ea580c"),
+        (_tr(lang, "Activity-Aligned (G10)", "Aktivitäts-Mittelung (G10)", "激活对齐平均 (G10)"), p2_ci["A3_aligned"]["gf_birth_net"]["mean"], p2_ci["A3_aligned"]["gf_birth_net"]["ci95_low"], p2_ci["A3_aligned"]["gf_birth_net"]["ci95_high"], "#0f766e"),
+        (_tr(lang, "Clonal Mutation (G10)", "Klonale Mutation (G10)", "无性克隆变异 (G10)"), p2_ci["A2_asexual"]["gf_birth_net"]["mean"], p2_ci["A2_asexual"]["gf_birth_net"]["ci95_low"], p2_ci["A2_asexual"]["gf_birth_net"]["ci95_high"], "#0284c7"),
+        (_tr(lang, "Unaligned (1 Ancestor)", "Ungeordnet (1 Vorfahr)", "未对齐（单一共同祖先）"), sa_bir_m, sa_bir_lo, sa_bir_hi, "#14b8a6"),
+        (_tr(lang, "No-Learning Evo. (G10)", "Evo. ohne Lernen (G10)", "无在线学习演化 (G10)"), p2_ci["evo_no_plasticity"]["gf_birth_net"]["mean"], p2_ci["evo_no_plasticity"]["gf_birth_net"]["ci95_low"], p2_ci["evo_no_plasticity"]["gf_birth_net"]["ci95_high"], "#f59e0b"),
+        (_tr(lang, "Unaligned (No Relabel)", "Ungeordnet (ohne Umnum.)", "未对齐（自然多始祖）"), nr_bir_m, nr_bir_lo, nr_bir_hi, "#ea580c"),
     ]
     bars_p2_bir = [
         _draw_ci_bar_row(lbl, m, lo, hi, f"{m:+.3f}", 312 + idx * 20, -0.20, 0.75, 704, 934, col, 532, 1002, ref_val=0.0)
@@ -428,7 +462,12 @@ def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
     axis_p2_bir = _draw_axis(
         -0.20, 0.75, [-0.2, 0.0, 0.2, 0.4, 0.6], 704, 934, 416, 308, ref_val=0.0,
         fmt="{:+.1f}",
-        unit_label="Geburtsertrag t = 0 (G0-Startwert = +0,078)" if de else "Innate birth intake t = 0 (G0 founder baseline = +0.078)"
+        unit_label=_tr(
+            lang,
+            "Innate birth intake t = 0 (G0 founder baseline = +0.078)",
+            "Geburtsertrag t = 0 (G0-Startwert = +0,078)",
+            "出生时净能量摄取 t = 0（G0 始祖基线 = +0.078）",
+        ),
     )
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 476" font-family="{FONT_STACK}">
@@ -464,7 +503,6 @@ def build_fig1(lang: str, p1_rev: dict, p2: dict, supp: dict, r2: dict) -> str:
 
 
 def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
-    de = lang == "de"
     p3_s = supp["phase3"]
     p4_s = supp["phase4"]
     r2_p3 = r2["phase3_single_factor_D_ablation_and_betaD_sweep"]["regimes"]
@@ -479,40 +517,45 @@ def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
         seed=20261218,
     )
 
-    title = (
-        "Abbildung 3 · Phasen III & IV (k = 30 Welten): Signalfilterung, 2x2-Faktortest & Virulenzreihe"
-        if de
-        else "Figure 3 · Phases III & IV (k = 30 Worlds): Signal Filtering, 2x2 Factorial Assay & Virulence Sweep"
+    title = _tr(
+        lang,
+        "Figure 3 · Phases III & IV (k = 30 Worlds): Signal Filtering, 2x2 Factorial Assay & Virulence Sweep",
+        "Abbildung 3 · Phasen III & IV (k = 30 Welten): Signalfilterung, 2x2-Faktortest & Virulenzreihe",
+        "图 3 · 阶段 III 与阶段 IV（k = 30 个世界）：信号过滤、2x2 析因实验与病原体毒力梯度",
     )
-    sub = (
-        "Mittelwerte über k = 30 Welten (Seeds 90.001–90.030) mit 95%-Bootstrap-Konfidenzintervallen"
-        if de
-        else "Means across k = 30 holdout worlds (Seeds 90,001–90,030) with 95% bootstrap confidence intervals"
+    sub = _tr(
+        lang,
+        "Means across k = 30 holdout worlds (Seeds 90,001–90,030) with 95% bootstrap confidence intervals",
+        "Mittelwerte über k = 30 Welten (Seeds 90.001–90.030) mit 95%-Bootstrap-Konfidenzintervallen",
+        "k = 30 个留出世界（种子 90,001–90,030）的均值及 95% 自助法置信区间",
     )
 
-    p3_hdr = (
-        "A · Phase III: Empfänger-Signalfilterung (N = 480 Empfänger/Gruppe)"
-        if de
-        else "A · Phase III: Receiver Signal Filtering (N = 480 receivers/group)"
+    p3_hdr = _tr(
+        lang,
+        "A · Phase III: Receiver Signal Filtering (N = 480 receivers/group)",
+        "A · Phase III: Empfänger-Signalfilterung (N = 480 Empfänger/Gruppe)",
+        "A · 阶段 III：接收端信号过滤（每组 N = 480 个接收个体）",
     )
-    p3_s1 = (
-        "1. Umgebung 1: 58% Täuschung/Rauschen (5E : 5T : 2R)"
-        if de
-        else "1. Environment 1: 58% Deceptive/Noisy Senders (5H : 5D : 2B)"
+    p3_s1 = _tr(
+        lang,
+        "1. Environment 1: 58% Deceptive/Noisy Senders (5H : 5D : 2B)",
+        "1. Umgebung 1: 58% Täuschung/Rauschen (5E : 5T : 2R)",
+        "1. 环境 1：58% 欺骗与噪声广播（5 诚实 : 5 诱骗 : 2 噪声）",
     )
-    p3_s2 = (
-        "2. Umgebung 2: Überwiegend ehrliche Sender (7E : 1T : 2R)"
-        if de
-        else "2. Environment 2: Predominantly Honest Senders (7H : 1D : 2B)"
+    p3_s2 = _tr(
+        lang,
+        "2. Environment 2: Predominantly Honest Senders (7H : 1D : 2B)",
+        "2. Umgebung 2: Überwiegend ehrliche Sender (7E : 1T : 2R)",
+        "2. 环境 2：诚实信号占主导（7 诚实 : 1 诱骗 : 2 噪声）",
     )
 
     c_dec = p3_s["high_deception_5h_5d_2b"]["arm_ci95"]
     dec_tuples = [
-        ("Single-Factor D (bD=0.85)" if not de else "Ein-Faktor D (bD=0,85)", sf_dec_m, sf_dec_lo, sf_dec_hi, "#14b8a6"),
-        ("Three-Criterion Filter" if not de else "Dreikriterien-Filter", c_dec["tripartite_adc"]["net_intake"]["mean"], c_dec["tripartite_adc"]["net_intake"]["ci95_low"], c_dec["tripartite_adc"]["net_intake"]["ci95_high"], "#0f766e"),
-        ("Outcome-Only Filter" if not de else "Ergebnis-Filter", c_dec["consequence_only"]["net_intake"]["mean"], c_dec["consequence_only"]["net_intake"]["ci95_low"], c_dec["consequence_only"]["net_intake"]["ci95_high"], "#0284c7"),
-        ("Solo Foraging" if not de else "Einzelsuche (kein Signal)", c_dec["no_social"]["net_intake"]["mean"], c_dec["no_social"]["net_intake"]["ci95_low"], c_dec["no_social"]["net_intake"]["ci95_high"], "#64748b"),
-        ("Unfiltered Following" if not de else "Ungefiltertes Folgen", c_dec["credulous"]["net_intake"]["mean"], c_dec["credulous"]["net_intake"]["ci95_low"], c_dec["credulous"]["net_intake"]["ci95_high"], "#dc2626"),
+        (_tr(lang, "Single-Factor D (bD=0.85)", "Ein-Faktor D (bD=0,85)", "单因子一致性 (bD=0.85)"), sf_dec_m, sf_dec_lo, sf_dec_hi, "#14b8a6"),
+        (_tr(lang, "Three-Criterion Filter", "Dreikriterien-Filter", "三准则综合过滤"), c_dec["tripartite_adc"]["net_intake"]["mean"], c_dec["tripartite_adc"]["net_intake"]["ci95_low"], c_dec["tripartite_adc"]["net_intake"]["ci95_high"], "#0f766e"),
+        (_tr(lang, "Outcome-Only Filter", "Ergebnis-Filter", "仅事后结果过滤"), c_dec["consequence_only"]["net_intake"]["mean"], c_dec["consequence_only"]["net_intake"]["ci95_low"], c_dec["consequence_only"]["net_intake"]["ci95_high"], "#0284c7"),
+        (_tr(lang, "Solo Foraging", "Einzelsuche (kein Signal)", "独立觅食（屏蔽信号）"), c_dec["no_social"]["net_intake"]["mean"], c_dec["no_social"]["net_intake"]["ci95_low"], c_dec["no_social"]["net_intake"]["ci95_high"], "#64748b"),
+        (_tr(lang, "Unfiltered Following", "Ungefiltertes Folgen", "无过滤盲从"), c_dec["credulous"]["net_intake"]["mean"], c_dec["credulous"]["net_intake"]["ci95_low"], c_dec["credulous"]["net_intake"]["ci95_high"], "#dc2626"),
     ]
     bars_dec = [
         _draw_ci_bar_row(lbl, m, lo, hi, f"{m:+.2f}", 124 + idx * 20, -5.0, 2.0, 190, 418, col, 34, 488, ref_val=0.0)
@@ -520,16 +563,16 @@ def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
     ]
     axis_dec = _draw_axis(
         -5.0, 2.0, [-4.0, -2.0, 0.0, 2.0], 190, 418, 228, 120, ref_val=0.0,
-        fmt="{:+.0f}", unit_label="Netto-Energieaufnahme (Umgebung 1)" if de else "Net energy intake (Environment 1)"
+        fmt="{:+.0f}", unit_label=_tr(lang, "Net energy intake (Environment 1)", "Netto-Energieaufnahme (Umgebung 1)", "净能量摄取（环境 1）")
     )
 
     c_syn = p3_s["complementary_coop_7h_1d_2b"]["arm_ci95"]
     syn_tuples = [
-        ("Single-Factor D (bD=0.85)" if not de else "Ein-Faktor D (bD=0,85)", sf_syn_m, sf_syn_lo, sf_syn_hi, "#14b8a6"),
-        ("Three-Criterion Filter" if not de else "Dreikriterien-Filter", c_syn["tripartite_adc"]["net_intake"]["mean"], c_syn["tripartite_adc"]["net_intake"]["ci95_low"], c_syn["tripartite_adc"]["net_intake"]["ci95_high"], "#0f766e"),
-        ("Unfiltered Following" if not de else "Ungefiltertes Folgen", c_syn["credulous"]["net_intake"]["mean"], c_syn["credulous"]["net_intake"]["ci95_low"], c_syn["credulous"]["net_intake"]["ci95_high"], "#f59e0b"),
-        ("Outcome-Only Filter" if not de else "Ergebnis-Filter", c_syn["consequence_only"]["net_intake"]["mean"], c_syn["consequence_only"]["net_intake"]["ci95_low"], c_syn["consequence_only"]["net_intake"]["ci95_high"], "#0284c7"),
-        ("Solo Foraging" if not de else "Einzelsuche (kein Signal)", c_syn["no_social"]["net_intake"]["mean"], c_syn["no_social"]["net_intake"]["ci95_low"], c_syn["no_social"]["net_intake"]["ci95_high"], "#64748b"),
+        (_tr(lang, "Single-Factor D (bD=0.85)", "Ein-Faktor D (bD=0,85)", "单因子一致性 (bD=0.85)"), sf_syn_m, sf_syn_lo, sf_syn_hi, "#14b8a6"),
+        (_tr(lang, "Three-Criterion Filter", "Dreikriterien-Filter", "三准则综合过滤"), c_syn["tripartite_adc"]["net_intake"]["mean"], c_syn["tripartite_adc"]["net_intake"]["ci95_low"], c_syn["tripartite_adc"]["net_intake"]["ci95_high"], "#0f766e"),
+        (_tr(lang, "Unfiltered Following", "Ungefiltertes Folgen", "无过滤盲从"), c_syn["credulous"]["net_intake"]["mean"], c_syn["credulous"]["net_intake"]["ci95_low"], c_syn["credulous"]["net_intake"]["ci95_high"], "#f59e0b"),
+        (_tr(lang, "Outcome-Only Filter", "Ergebnis-Filter", "仅事后结果过滤"), c_syn["consequence_only"]["net_intake"]["mean"], c_syn["consequence_only"]["net_intake"]["ci95_low"], c_syn["consequence_only"]["net_intake"]["ci95_high"], "#0284c7"),
+        (_tr(lang, "Solo Foraging", "Einzelsuche (kein Signal)", "独立觅食（屏蔽信号）"), c_syn["no_social"]["net_intake"]["mean"], c_syn["no_social"]["net_intake"]["ci95_low"], c_syn["no_social"]["net_intake"]["ci95_high"], "#64748b"),
     ]
     bars_syn = [
         _draw_ci_bar_row(lbl, m, lo, hi, f"{m:+.2f}", 298 + idx * 20, -0.4, 2.8, 190, 418, col, 34, 488, ref_val=0.0)
@@ -537,31 +580,34 @@ def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
     ]
     axis_syn = _draw_axis(
         -0.4, 2.8, [0.0, 0.8, 1.6, 2.4], 190, 418, 404, 294, ref_val=0.0,
-        fmt="{:+.1f}", unit_label="Netto-Energieaufnahme (Umgebung 2)" if de else "Net energy intake (Environment 2)"
+        fmt="{:+.1f}", unit_label=_tr(lang, "Net energy intake (Environment 2)", "Netto-Energieaufnahme (Umgebung 2)", "净能量摄取（环境 2）")
     )
 
-    p4_hdr = (
-        "B · Phase IV: 2x2-Faktorversuch & Ökologische Kontraste"
-        if de
-        else "B · Phase IV: 2x2 Factorial Assay & Ecological Contrasts"
+    p4_hdr = _tr(
+        lang,
+        "B · Phase IV: 2x2 Factorial Assay & Ecological Contrasts",
+        "B · Phase IV: 2x2-Faktorversuch & Ökologische Kontraste",
+        "B · 阶段 IV：2x2 析因实验与生态压力配对效应",
     )
-    p4_s1 = (
-        "1. 2x2-Zellen: Gesamtertrag über Valenzumkehr (Schritt 120)"
-        if de
-        else "1. 2x2 Cells: Total Intake Across Mid-Life Valence Reversal"
+    p4_s1 = _tr(
+        lang,
+        "1. 2x2 Cells: Total Intake Across Mid-Life Valence Reversal",
+        "1. 2x2-Zellen: Gesamtertrag über Valenzumkehr (Schritt 120)",
+        "1. 2x2 各组：生命中期（第 120 步）效价反转全程总摄取",
     )
-    p4_s2 = (
-        "2. Gepaarte Differenzen inkl. 5x-Pathogen-Virulenz (95%-KI)"
-        if de
-        else "2. Paired Contrasts Incl. 5x Pathogen Virulence (95% CI)"
+    p4_s2 = _tr(
+        lang,
+        "2. Paired Contrasts Incl. 5x Pathogen Virulence (95% CI)",
+        "2. Gepaarte Differenzen inkl. 5x-Pathogen-Virulenz (95%-KI)",
+        "2. 配对差值与交互项（含 5x 病原体毒力，95% 置信区间）",
     )
 
     ns_ci = p4_s["neuro_symbolic_2x2"]["cell_ci95"]
     ns_rows = [
-        ("Symbolic Rules Only" if not de else "Nur Symbolregeln", ns_ci["N0_S1_A8_symbolic"]["total_intake"], "#0284c7"),
-        ("Residual Hybrid" if not de else "Residuen-Hybrid", ns_ci["N1_S1_A9_hybrid"]["total_intake"], "#0f766e"),
-        ("Neural Plasticity Only" if not de else "Nur Neuronales Lernen", ns_ci["N1_S0_Path2_neural"]["total_intake"], "#6366f1"),
-        ("Static Baseline" if not de else "Statische Basis", ns_ci["N0_S0_A0_static"]["total_intake"], "#94a3b8"),
+        (_tr(lang, "Symbolic Rules Only", "Nur Symbolregeln", "仅符号规则模块"), ns_ci["N0_S1_A8_symbolic"]["total_intake"], "#0284c7"),
+        (_tr(lang, "Residual Hybrid", "Residuen-Hybrid", "残差价值耦合混合"), ns_ci["N1_S1_A9_hybrid"]["total_intake"], "#0f766e"),
+        (_tr(lang, "Neural Plasticity Only", "Nur Neuronales Lernen", "仅在线神经学习"), ns_ci["N1_S0_Path2_neural"]["total_intake"], "#6366f1"),
+        (_tr(lang, "Static Baseline", "Statische Basis", "静态无学习基线"), ns_ci["N0_S0_A0_static"]["total_intake"], "#94a3b8"),
     ]
     bars_ns = [
         _draw_ci_bar_row(lbl, ci_d["mean"], ci_d["ci95_low"], ci_d["ci95_high"], f"{ci_d['mean']:+.3f}", 124 + idx * 22, -0.3, 1.2, 704, 932, col, 532, 1002, ref_val=0.0)
@@ -569,7 +615,7 @@ def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
     ]
     axis_ns = _draw_axis(
         -0.3, 1.2, [-0.2, 0.0, 0.4, 0.8, 1.2], 704, 932, 220, 120, ref_val=0.0,
-        fmt="{:+.1f}", unit_label="Gesamt-Energieaufnahme (240 Schritte)" if de else "Total energy intake (240 steps)"
+        fmt="{:+.1f}", unit_label=_tr(lang, "Total energy intake (240 steps)", "Gesamt-Energieaufnahme (240 Schritte)", "总净能量摄取（240 步）")
     )
 
     sh_fam = p4_s["regime_shock_3test_holm_family"]
@@ -578,11 +624,11 @@ def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
     v5_con = r2_p4["vir_2.60"]["sexual_minus_asexual_energy_contrast"]
 
     contrast_rows = [
-        ("Plastic - Fixed (Birth Swap)" if not de else "Lernend - Fix (Geburts-Tausch)", sh_fam["with_shock_plastic_vs_innate"], "#0f766e"),
-        ("Plastic - Fixed (Stable)" if not de else "Lernend - Fix (Stabil)", sh_fam["no_shock_plastic_vs_innate"], "#0284c7"),
-        ("Sex - Clonal Energy (1x Vir)" if not de else "Sex - Klonal Energie (1x Vir)", v1_con, "#94a3b8"),
-        ("Sex - Clonal Energy (5x Vir)" if not de else "Sex - Klonal Energie (5x Vir)", v5_con, "#64748b"),
-        ("2x2 Interaction beta_12" if not de else "2x2-Interaktion beta_12", cc_ns["interaction_beta12_total"], "#dc2626"),
+        (_tr(lang, "Plastic - Fixed (Birth Swap)", "Lernend - Fix (Geburts-Tausch)", "在线学习 - 固定本能（出生反转）"), sh_fam["with_shock_plastic_vs_innate"], "#0f766e"),
+        (_tr(lang, "Plastic - Fixed (Stable)", "Lernend - Fix (Stabil)", "在线学习 - 固定本能（稳定环境）"), sh_fam["no_shock_plastic_vs_innate"], "#0284c7"),
+        (_tr(lang, "Sex - Clonal Energy (1x Vir)", "Sex - Klonal Energie (1x Vir)", "重组 - 克隆终末能量 (1x 毒力)"), v1_con, "#94a3b8"),
+        (_tr(lang, "Sex - Clonal Energy (5x Vir)", "Sex - Klonal Energie (5x Vir)", "重组 - 克隆终末能量 (5x 毒力)"), v5_con, "#64748b"),
+        (_tr(lang, "2x2 Interaction beta_12", "2x2-Interaktion beta_12", "2x2 交互效应 beta_12"), cc_ns["interaction_beta12_total"], "#dc2626"),
     ]
     bars_con = [
         _draw_ci_bar_row(lbl, cd["mean_diff"], cd["ci95_boot_low"], cd["ci95_boot_high"], f"{cd['mean_diff']:+.3f}", 298 + idx * 20, -1.2, 0.9, 704, 932, col, 532, 1002, ref_val=0.0)
@@ -590,7 +636,7 @@ def build_fig2(lang: str, p3: dict, p4: dict, supp: dict, r2: dict) -> str:
     ]
     axis_con = _draw_axis(
         -1.2, 0.9, [-1.0, -0.5, 0.0, 0.5], 704, 932, 404, 294, ref_val=0.0,
-        fmt="{:+.1f}", unit_label="Gepaarte Differenz (Energieeinheiten)" if de else "Paired effect estimate (energy units)"
+        fmt="{:+.1f}", unit_label=_tr(lang, "Paired effect estimate (energy units)", "Gepaarte Differenz (Energieeinheiten)", "配对效应估计值（能量单位）")
     )
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 468" font-family="{FONT_STACK}">
@@ -634,14 +680,12 @@ def main() -> None:
     r2 = json.loads((RESULTS_DIR / "v3_round2_controls_and_sensitivity_k30.json").read_text(encoding="utf-8"))
 
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    outputs = {
-        "fig0_architecture_en.svg": build_fig0_architecture("en"),
-        "fig0_architecture_de.svg": build_fig0_architecture("de"),
-        "fig1_phase12_embodied_rebasin_en.svg": build_fig1("en", p1_rev, p2, supp, r2),
-        "fig1_phase12_embodied_rebasin_de.svg": build_fig1("de", p1_rev, p2, supp, r2),
-        "fig2_phase34_social_2x2_en.svg": build_fig2("en", p3, p4, supp, r2),
-        "fig2_phase34_social_2x2_de.svg": build_fig2("de", p3, p4, supp, r2),
-    }
+    outputs = {}
+    for lang in ("en", "de", "zh"):
+        outputs[f"fig0_architecture_{lang}.svg"] = build_fig0_architecture(lang)
+        outputs[f"fig1_phase12_embodied_rebasin_{lang}.svg"] = build_fig1(lang, p1_rev, p2, supp, r2)
+        outputs[f"fig2_phase34_social_2x2_{lang}.svg"] = build_fig2(lang, p3, p4, supp, r2)
+
     for fname, content in outputs.items():
         path = FIG_DIR / fname
         path.write_text(content, encoding="utf-8")

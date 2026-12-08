@@ -1,7 +1,7 @@
 """Standalone Academic Markdown-to-HTML Compiler for Project Sensorium (V3).
 
-Compiles `v3/publication/PAPER_EN.md` and `v3/publication/PAPER_DE.md` into self-contained,
-zero-CDN, print-to-PDF HTML documents with inline vector SVGs and strict post-conversion auditing
+Compiles `v3/publication/PAPER_EN.md`, `v3/publication/PAPER_DE.md`, and `v3/publication/PAPER_ZH.md`
+into self-contained, zero-CDN, print-to-PDF HTML documents with inline vector SVGs and strict post-conversion auditing
 (verifying zero unrendered LaTeX commands, zero raw Markdown headings, and clean print pagination).
 """
 
@@ -28,7 +28,7 @@ CSS = """
     padding: 36px 24px 64px;
     background: #f3f4f6;
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", "PingFang SC", serif;
     line-height: 1.64;
     font-size: 15.5px;
   }
@@ -41,14 +41,14 @@ CSS = """
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
   }
   h1 {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 23px;
     line-height: 1.30;
     margin: 0 0 12px;
     color: #0f172a;
   }
   h2 {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 18px;
     margin: 30px 0 10px;
     padding-bottom: 4px;
@@ -56,13 +56,13 @@ CSS = """
     color: #0f172a;
   }
   h3 {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 15.5px;
     margin: 20px 0 8px;
     color: #1e293b;
   }
   h4 {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 14px;
     margin: 15px 0 6px;
     color: #334155;
@@ -92,7 +92,7 @@ CSS = """
     width: 100%;
     border-collapse: collapse;
     margin: 15px 0;
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 12.5px;
     line-height: 1.42;
   }
@@ -130,7 +130,7 @@ CSS = """
     border-radius: 8px;
   }
   .figure-caption {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 12px;
     color: var(--muted);
     margin-top: 6px;
@@ -140,7 +140,7 @@ CSS = """
   .print-banner {
     max-width: 1020px;
     margin: 0 auto 12px;
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
     font-size: 12.5px;
     color: #475569;
     display: flex;
@@ -387,7 +387,7 @@ def _format_inline(txt: str) -> str:
     txt = re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r'<a href="\2">\1</a>', txt)
     txt = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<strong><em>\1</em></strong>", txt)
     txt = re.sub(r"\*\*((?:(?!\*\*).)+?)\*\*", r"<strong>\1</strong>", txt)
-    txt = re.sub(r"(?<!\w)\*([^*\s][^*]*?)\*", r"<em>\1</em>", txt)
+    txt = re.sub(r"(?<![A-Za-z0-9_*])\*([^*\s][^*]*?)\*(?![*])", r"<em>\1</em>", txt)
     txt = txt.replace("\x00DOLLAR\x00", "$")
 
     for idx, c_html in enumerate(codes):
@@ -407,6 +407,8 @@ def _audit_rendered_html(body_html: str, lang_code: str) -> None:
 
     leaked_tex = re.findall(r"\\[A-Za-z]+", stripped)
     assert not leaked_tex, f"Unrendered LaTeX command(s) in {lang_code}: {leaked_tex[:5]}"
+    leaked_ital = re.findall(r"\*[^*\n]{1,60}\*", stripped)
+    assert not leaked_ital, f"Unrendered Markdown emphasis in {lang_code}: {leaked_ital[:5]}"
     assert "##" not in stripped, f"Unrendered Markdown heading '##' in {lang_code}"
     assert "$$" not in stripped, f"Unrendered display math '$$' in {lang_code}"
 
@@ -567,6 +569,7 @@ def main() -> None:
     specs = [
         ("PAPER_EN.md", "PAPER_EN.html", "en", "Project Sensorium (V3) — Embodied Calibration, Neural Recombination, Signal Filtering, and Valence Reversal"),
         ("PAPER_DE.md", "PAPER_DE.html", "de", "Projekt Sensorium (V3) — Sensomotorische Kalibrierung, Neuronale Rekombination, Signalfilterung und Valenzumkehr"),
+        ("PAPER_ZH.md", "PAPER_ZH.html", "zh-CN", "Project Sensorium (V3) — 感觉运动指令副本耦合、激活对齐神经网络重组、接收端信号过滤与效价反转适应"),
     ]
     for md_name, html_name, lang, title in specs:
         md_path = PUB_DIR / md_name

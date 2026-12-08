@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Sensorium: Sensorimotor Efference Coupling, Activity-Aligned Neural Recombination, Receiver Signal Filtering, and Valence-Reversal Adaptation Under Individual Sensory Distortion"
 message: "If you use the Sensorium (V3) simulation environment, experimental assays, or holdout datasets, please cite it using the metadata below."
 type: software
-version: "1.0.0"
+version: "1.0.1"
 doi: "10.5281/zenodo.24982881"
 date-released: "2026-12-08"
 url: "https://luminea-research.org"

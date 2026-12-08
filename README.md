@@ -3,9 +3,9 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982881.svg)](https://doi.org/10.5281/zenodo.24982881)
 
 **Author:** Martin Schweizer · Independent AI Research ([luminea-research.org](https://luminea-research.org)), Munich, Germany  
-**Repository:** [github.com/Luminea-Research/sensorium](https://github.com/Luminea-Research/sensorium) · **DOI (all versions):** [10.5281/zenodo.24982881](https://doi.org/10.5281/zenodo.24982881) (`v1.0.0`: `10.5281/zenodo.24982882`) · **Release:** `1.0.0` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
+**Repository:** [github.com/Luminea-Research/sensorium](https://github.com/Luminea-Research/sensorium) · **DOI (all versions):** [10.5281/zenodo.24982881](https://doi.org/10.5281/zenodo.24982881) (`v1.0.0`: `10.5281/zenodo.24982882`) · **Release:** `1.0.1` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
 
-This repository contains the complete PyTorch/CUDA simulation engine, four-stage causal experimental assays, Round-1 and Round-2 control & sensitivity runners, raw $k = 30$ holdout world datasets, cryptographic SHA-256 manifests, unit tests, and bilingual (English & German) manuscripts for:
+This repository contains the complete PyTorch/CUDA simulation engine, four-stage causal experimental assays, Round-1 and Round-2 control & sensitivity runners, raw $k = 30$ holdout world datasets, cryptographic SHA-256 manifests, unit tests, and trilingual (English, German, and Chinese) manuscripts for:
 
 > **Sensorium: Sensorimotor Efference Coupling, Activity-Aligned Neural Recombination, Receiver Signal Filtering, and Valence-Reversal Adaptation Under Individual Sensory Distortion** (December 2026).
 
@@ -43,7 +43,7 @@ Testing the guiding hypothesis that active perception, two-parent genetic recomb
 │   └── assays/                          # Phases I–IV experimental protocols
 ├── scripts/
 │   ├── verify_v3_paper_results.py       # Deterministic CPU-only audit of all hashes, stats & paper tokens (< 1 s)
-│   ├── generate_v3_figures.py           # Localized (EN/DE) vector SVG generator + XML overlap audit
+│   ├── generate_v3_figures.py           # Localized (EN/DE/ZH) vector SVG generator + XML overlap audit
 │   ├── build_v3_publication_html.py     # Zero-CDN standalone academic HTML compiler
 │   ├── run_confirmatory_v3.py           # Primary k = 30 holdout runner (90,001..90,030)
 │   ├── run_v3_revision_holdout_and_stats.py       # Round-1 active-limb yoked holdout (95,001..95,030) & TOST/power
@@ -51,7 +51,7 @@ Testing the guiding hypothesis that active perception, two-parent genetic recomb
 │   └── run_phase1_pilot.py .. run_phase4_pilot.py # Pilot development scripts (10,001..10,010)
 ├── tests/                               # 14 unit, isolation & confirmatory audit tests
 ├── results/                             # Raw k = 30 holdout JSON datasets, pilot summaries & SHA-256 manifests
-└── publication/                         # PAPER_EN & PAPER_DE (.md, .html, .pdf) + 6 localized vector SVGs
+└── publication/                         # PAPER_EN, PAPER_DE & PAPER_ZH (.md, .html, .pdf) + 9 localized vector SVGs
 ```
 
 ---
@@ -68,7 +68,7 @@ python scripts/verify_v3_paper_results.py
 # 2. Run the full 14-test unit, isolation, and statistical audit suite
 python -m unittest discover -s tests -v
 
-# 3. Regenerate all 6 localized vector SVGs and standalone HTML papers
+# 3. Regenerate all 9 localized vector SVGs and standalone HTML papers
 python scripts/generate_v3_figures.py
 python scripts/build_v3_publication_html.py
 ```

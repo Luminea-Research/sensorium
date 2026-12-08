@@ -317,14 +317,19 @@ def audit_publication_documents() -> None:
     required_files = [
         pub_dir / "PAPER_EN.md",
         pub_dir / "PAPER_DE.md",
+        pub_dir / "PAPER_ZH.md",
         pub_dir / "PAPER_EN.html",
         pub_dir / "PAPER_DE.html",
+        pub_dir / "PAPER_ZH.html",
         pub_dir / "figures" / "fig0_architecture_en.svg",
         pub_dir / "figures" / "fig0_architecture_de.svg",
+        pub_dir / "figures" / "fig0_architecture_zh.svg",
         pub_dir / "figures" / "fig1_phase12_embodied_rebasin_en.svg",
         pub_dir / "figures" / "fig1_phase12_embodied_rebasin_de.svg",
+        pub_dir / "figures" / "fig1_phase12_embodied_rebasin_zh.svg",
         pub_dir / "figures" / "fig2_phase34_social_2x2_en.svg",
         pub_dir / "figures" / "fig2_phase34_social_2x2_de.svg",
+        pub_dir / "figures" / "fig2_phase34_social_2x2_zh.svg",
     ]
     for path in required_files:
         assert path.exists() and path.stat().st_size > 1000, f"Missing or empty publication artifact: {path}"
@@ -368,12 +373,12 @@ def audit_publication_documents() -> None:
         "-0.8896",
         "9e360c5",
     ]
-    for doc_name in ("PAPER_EN.md", "PAPER_DE.md"):
+    for doc_name in ("PAPER_EN.md", "PAPER_DE.md", "PAPER_ZH.md"):
         text = (pub_dir / doc_name).read_text(encoding="utf-8")
         for tok in required_tokens:
             assert tok in text, f"{doc_name} missing audited empirical token '{tok}'"
 
-    for html_name in ("PAPER_EN.html", "PAPER_DE.html"):
+    for html_name in ("PAPER_EN.html", "PAPER_DE.html", "PAPER_ZH.html"):
         raw_html = (pub_dir / html_name).read_text(encoding="utf-8")
         stripped = re.sub(r"<style>.*?</style>", "", raw_html, flags=re.DOTALL)
         stripped = re.sub(r"<pre>.*?</pre>", "", stripped, flags=re.DOTALL)

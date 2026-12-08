@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans SC, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1040" height="318" fill="#ffffff"/>
+  <rect x="12" y="10" width="1016" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="14.2" font-weight="700" fill="#0f172a">图 1 · Sensorium 模型架构：302 基因发育基因组编译为 16,956 突触可塑前向世界模型</text>
+  <text x="26" y="52" font-size="10.6" fill="#475569">出生时 (t = 0)，302 个可遗传基因编译入先天权重 W_innate（6 个活跃 GRU 模态占单元 0..5）；全部 16,956 个可塑偏置 dW_fast 归零</text>
+
+  <!-- Card 1 -->
+  <rect data-card="1" x="22" y="66" width="234" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="32" y="87" font-size="11.3" font-weight="700" fill="#0f766e">1. 个体传感器形态 M_i</text>
+  <text x="32" y="109" font-size="10.0" fill="#1e293b">二维场地：S = 4 个光谱通道</text>
+  <text x="32" y="126" font-size="9.7" fill="#475569">||s_food|| = ||s_tox|| = 1（等范数光谱）</text>
+  <text x="32" y="146" font-size="10.0" fill="#1e293b">感知半径 R_i 与受体噪声 sigma_i</text>
+  <text x="32" y="164" font-size="10.0" fill="#1e293b">安装偏角 d_psi_i（K = 12 个扇区）</text>
+  <text x="32" y="182" font-size="10.0" fill="#1e293b">4x4 混频矩阵 D_i 与偏置 b_i</text>
+  <text x="32" y="200" font-size="10.0" fill="#1e293b">传导延迟 tau_i in {0, 1, 2} 步</text>
+  <text x="32" y="218" font-size="10.0" fill="#1e293b">+ P = 5 本体感觉（边界与速度）</text>
+  <rect x="30" y="256" width="218" height="26" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.0"/>
+  <text x="139" y="273" font-size="10.1" font-weight="700" text-anchor="middle" fill="#0f766e">观测向量 o_{i,t} in [-1, 1]^53</text>
+
+  <!-- Arrow 1 -> 3/2 -->
+  <line x1="256" y1="180" x2="270" y2="180" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Card 2 -->
+  <rect data-card="1" x="270" y="66" width="246" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="280" y="87" font-size="11.3" font-weight="700" fill="#0284c7">2. 发育基因组（共 302 个基因）</text>
+  <text x="280" y="109" font-size="10.0" fill="#1e293b">M1 视锥滤波器：4x3 + 3 = 15 基因</text>
+  <text x="280" y="126" font-size="9.6" fill="#0369a1">   -&gt; 带符号置换对称群 B_3</text>
+  <text x="280" y="146" font-size="10.0" fill="#1e293b">M2a 空间谐波 GRU 模态 (M = 6)：</text>
+  <text x="280" y="163" font-size="9.6" fill="#475569">   in 14x6, rec 6x18, act 2x18, b 18</text>
+  <text x="280" y="180" font-size="9.6" fill="#0369a1">   = 246 基因 -&gt; 模态置换群 S_6</text>
+  <text x="280" y="200" font-size="10.0" fill="#1e293b">M2b 光流与效价先验：37 基因</text>
+  <text x="280" y="218" font-size="10.0" fill="#1e293b">元学习率参数 log_lr：4 基因</text>
+  <rect x="278" y="256" width="230" height="26" rx="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.0"/>
+  <text x="393" y="273" font-size="10.0" font-weight="700" text-anchor="middle" fill="#0369a1">非拉马克遗传：dW_fast(t=0) = 0</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="516" y1="180" x2="530" y2="180" stroke="#0284c7" stroke-width="1.6"/>
+
+  <!-- Card 3 -->
+  <rect data-card="1" x="530" y="66" width="248" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="540" y="87" font-size="11.3" font-weight="700" fill="#0f766e">3. 世界模型 (W_innate + dW_fast)</text>
+  <text x="540" y="109" font-size="10.0" fill="#1e293b">M1 光感受器层（15 个可塑参数）</text>
+  <text x="540" y="126" font-size="9.6" fill="#475569">   12 扇区 x 3 视锥 -&gt; c_flat (36)</text>
+  <text x="540" y="146" font-size="10.0" fill="#1e293b">M2a 编码层 41-&gt;32（1,344 参数）</text>
+  <text x="540" y="166" font-size="10.0" font-weight="600" fill="#1e293b">32 单元 GRU (6,432) 与读出层 (528)：</text>
+  <rect x="538" y="175" width="232" height="22" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="0.9"/>
+  <text x="544" y="190" font-size="9.6" font-weight="600" fill="#0f766e">单元 0..5：6 个先天编译模态</text>
+  <rect x="538" y="201" width="232" height="22" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="544" y="216" font-size="9.6" fill="#475569">单元 6..31：W_innate=0，后天可塑容量</text>
+  <rect x="538" y="256" width="232" height="26" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.0"/>
+  <text x="654" y="273" font-size="10.0" font-weight="700" text-anchor="middle" fill="#0f766e">记忆读出向量 h_proj in [-1, 1]^16</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="778" y1="180" x2="792" y2="180" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Card 4 -->
+  <rect data-card="1" x="792" y="66" width="226" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="802" y="87" font-size="11.3" font-weight="700" fill="#4f46e5">4. 双线性预测头 M2b（8,637 参数）</text>
+  <text x="802" y="109" font-size="9.8" font-weight="600" fill="#1e293b">运动副本 u_aug = [u_x, u_y, 1]^T</text>
+  <text x="802" y="131" font-size="9.9" fill="#1e293b">前向观测预测头（8,480 参数）：</text>
+  <text x="802" y="147" font-size="9.3" fill="#4338ca">   (phi_fwd[53] (x) u_aug[3]) W_fwd -&gt; o_hat</text>
+  <text x="802" y="169" font-size="9.9" fill="#1e293b">能量效价预测头（157 参数）：</text>
+  <text x="802" y="185" font-size="9.3" fill="#4338ca">   (phi_val[52] (x) u_aug[3]) W_val -&gt; e_hat</text>
+  <text x="802" y="209" font-size="9.4" fill="#475569">若 u = (0,0)，仅常数列 [1] 更新；</text>
+  <text x="802" y="224" font-size="9.4" fill="#475569">在动作差分 f(u_a)-f(u_b) 中恒等抵消</text>
+  <rect x="800" y="256" width="210" height="26" rx="5" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.0"/>
+  <text x="905" y="273" font-size="9.9" font-weight="700" text-anchor="middle" fill="#4338ca">总计：16,956 个可塑突触参数</text>
+</svg>
