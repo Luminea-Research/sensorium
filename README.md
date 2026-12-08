@@ -1,7 +1,9 @@
 # Sensorium — Embodied Simulation Testbed for Sensorimotor Efference Coupling, Neural Recombination, and Signal Filtering
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982881.svg)](https://doi.org/10.5281/zenodo.24982881)
+
 **Author:** Martin Schweizer · Independent AI Research ([luminea-research.org](https://luminea-research.org)), Munich, Germany  
-**Repository:** [github.com/Luminea-Research/sensorium](https://github.com/Luminea-Research/sensorium) · **Release:** `1.0.0` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
+**Repository:** [github.com/Luminea-Research/sensorium](https://github.com/Luminea-Research/sensorium) · **DOI (all versions):** [10.5281/zenodo.24982881](https://doi.org/10.5281/zenodo.24982881) (`v1.0.0`: `10.5281/zenodo.24982882`) · **Release:** `1.0.0` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
 
 This repository contains the complete PyTorch/CUDA simulation engine, four-stage causal experimental assays, Round-1 and Round-2 control & sensitivity runners, raw $k = 30$ holdout world datasets, cryptographic SHA-256 manifests, unit tests, and bilingual (English & German) manuscripts for:
 

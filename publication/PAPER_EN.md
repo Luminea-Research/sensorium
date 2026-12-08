@@ -3,7 +3,7 @@
 **Author:** Martin Schweizer  
 Independent AI Research (`luminea-research.org`), Munich, Germany  
 
-**Date:** December 8, 2026 · *Two-Stage Pilot/Holdout Simulation Study ($k = 30$ Independent Worlds per Assay)*
+**Date:** December 8, 2026 · **DOI:** `10.5281/zenodo.24982881` · *Two-Stage Pilot/Holdout Simulation Study ($k = 30$ Independent Worlds per Assay)*
 
 ---
 
@@ -335,7 +335,7 @@ Evaluated against our operational criterion ($p_{\text{Holm}} < 0.05$ net-foragi
 
 ## 6. Reproducibility, Data Availability, and Declarations
 
-All simulation source files (`20` Python modules in `sensorium/`), unit tests (`14` tests in `tests/`), SHA-256 manifests, raw $k = 30$ per-world JSON datasets (`7` files in `results/`), SVG figure generators, and the CPU-only verification script (`python scripts/verify_v3_paper_results.py`, `< 1 s`) are included in the public release repository (`https://github.com/Luminea-Research/sensorium`, archived with a persistent Zenodo DOI upon publication of V3).
+All simulation source files (`20` Python modules in `sensorium/`), unit tests (`14` tests in `tests/`), SHA-256 manifests, raw $k = 30$ per-world JSON datasets (`7` files in `results/`), SVG figure generators, and the CPU-only verification script (`python scripts/verify_v3_paper_results.py`, `< 1 s`) are publicly archived at `https://github.com/Luminea-Research/sensorium` and Zenodo (**Concept DOI:** `10.5281/zenodo.24982881`; **`v1.0.0` Release DOI:** `10.5281/zenodo.24982882`).
 
 **Competing Interests & AI-Assistance Disclosure.** The author declares no competing financial interests. Large language model assistants (Google Gemini / Antigravity for software engineering, test automation, and manuscript drafting; Anthropic Claude for two rounds of adversarial methodological review that prompted the active-limb and efference-yoked controls, natural-ancestry crossover controls, clean single-factor $\beta_D$ and pathogen virulence sweeps, TOST analyses, and calibrated thesis verdicts) were used under full human authorship, verification, and accountability in accordance with COPE and ICMJE guidelines.
 

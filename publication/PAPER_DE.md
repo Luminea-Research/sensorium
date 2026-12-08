@@ -3,7 +3,7 @@
 **Autor:** Martin Schweizer  
 Independent AI Research (`luminea-research.org`), München, Deutschland  
 
-**Datum:** 8. Dezember 2026 · *Zweistufige Pilot-/Holdout-Simulationsstudie ($k = 30$ unabhängige Welten je Teilversuch)*
+**Datum:** 8. Dezember 2026 · **DOI:** `10.5281/zenodo.24982881` · *Zweistufige Pilot-/Holdout-Simulationsstudie ($k = 30$ unabhängige Welten je Teilversuch)*
 
 ---
 
@@ -320,7 +320,7 @@ Gemessen an unserem vorab festgelegten Prüfkriterium ($p_{\text{Holm}} < 0.05$ 
 
 ## 6. Reproduzierbarkeit, Datenverfügbarkeit und Erklärungen
 
-Sämtliche Simulationsmodule (`20` Python-Dateien in `sensorium/`), Modultests (`14` Tests in `tests/`), SHA-256-Manifeste, Rohdaten aller $k = 30$ Welten (`7` JSON-Dateien in `results/`), SVG-Generatoren sowie das ohne GPU ausführbare Prüfskript (`python scripts/verify_v3_paper_results.py`, `< 1 s`) sind im öffentlichen Release-Archiv enthalten (`https://github.com/Luminea-Research/sensorium`; persistente Zenodo-DOI bei Veröffentlichung von V3).
+Sämtliche Simulationsmodule (`20` Python-Dateien in `sensorium/`), Modultests (`14` Tests in `tests/`), SHA-256-Manifeste, Rohdaten aller $k = 30$ Welten (`7` JSON-Dateien in `results/`), SVG-Generatoren sowie das ohne GPU ausführbare Prüfskript (`python scripts/verify_v3_paper_results.py`, `< 1 s`) sind öffentlich archiviert unter `https://github.com/Luminea-Research/sensorium` sowie auf Zenodo (**Concept-DOI:** `10.5281/zenodo.24982881`; **`v1.0.0`-Versions-DOI:** `10.5281/zenodo.24982882`).
 
 **Interessenkonflikte & Offenlegung von KI-Unterstützung.** Es bestehen keine finanziellen Interessenkonflikte. Große Sprachmodelle (Google Gemini / Antigravity für Softwareentwicklung, Testautomatisierung und Textentwurf; Anthropic Claude für zwei Runden kritischer methodischer Begutachtung, die die Kontrollen mit Eigenmotorik und wahrer Efferenzkopie, die Abstammungskontrollen ohne Geburts-Umnummerierung, die bereinigte $\beta_D$- und Virulenzreihe, die TOST-Analysen sowie die differenzierte Bewertung der Leithypothese anstießen) wurden unter vollständiger menschlicher Autorschaft, Prüfung und Verantwortung gemäß COPE- und ICMJE-Richtlinien eingesetzt.
 
